@@ -138,6 +138,7 @@
     .status { max-width: 560px; margin: 22px auto 0; }
     .status .lead { color: #fff; font-weight: 800; font-size: 18px; line-height: 1.45; margin: 0; }
     .status p { margin: 10px 0 0; color: var(--on-sky-soft); }
+    .status .lead.note { margin-top: 14px; }
     .status em { color: #fff; font-weight: 800; }
     .hero .tagline-link, .hero .status, .hero .btn, .hero .badge { position: relative; }
     .tagline-link { display: inline-block; text-decoration: none; border-radius: 18px; padding: 0 10px 8px; transition: transform .2s ease, filter .2s ease; }
@@ -196,7 +197,7 @@
     .word:nth-child(3) b { color: var(--green); }
     .word p { margin: 0; color: var(--muted); }
     .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
-    .side h4 { margin: 0 0 6px; font: 800 12px/1.2 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+    .side h3.sidehead { margin: 0 0 6px; font: 800 12px/1.2 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
     .side p + p { margin-top: 8px; }
     .specialties { margin: 8px 0; padding-left: 18px; color: var(--muted); }
     .specialties li { margin: 3px 0; }
@@ -205,6 +206,13 @@
     .word:nth-child(1) .hl { color: #a85d06; }
     .word:nth-child(2) .hl, .word:nth-child(2) .specialties b { color: #2a63ad; }
     .word:nth-child(3) .hl { color: #4a7a1c; }
+    .ice .ice-p { margin: 12px 0 0; color: var(--on-sky-soft); font-weight: 600; line-height: 1.5; }
+    .serve { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+    .serve .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+    .serve h3 { margin: 0 0 6px; font: 800 18px/1.25 Fraunces, Georgia, serif; color: var(--ink); }
+    .serve p { margin: 0; color: var(--muted); }
+    @media (max-width: 760px) { .serve { grid-template-columns: 1fr; } }
+    .intro.center { margin: 14px auto 0; }
     .closer { margin-top: 22px; font-weight: 800; color: var(--ink); }
 
     .partners { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; }
@@ -260,10 +268,12 @@
           <img src="assets/logo.png" alt="" width="40" height="40">
         </a>
         <nav class="menu" aria-label="Main">
+          <a href="/">Home</a>
           <a href="#about">About Us</a>
+          <a href="#serve">Who We Serve</a>
           <a href="#vpe">VPE</a>
           <a href="#vse">VSE</a>
-          <a href="#partners">Producers</a>
+          <a href="#business">Business Inquiries</a>
           <a href="#contact">Contact</a>
         </nav>
       </header>
@@ -275,26 +285,22 @@
         </div>
         <p class="sp-name">Smart<span>Palate</span></p>
         <h1>What'cha got a taste for!&trade;</h1>
-        <a class="tagline-link" href="https://app.smartpalate.co/?lane=customer&ref=site" aria-label="What'cha got a taste for! Send a request">
+        <a class="tagline-link" href="https://app.smartpalate.co/?lane=customer&ref=site" aria-label="What'cha got a taste for! Enter Maître d'">
           <span class="tm-wrap"><img class="tagline" src="assets/tagline.png" width="787" height="158" alt=""><span class="tm-art" aria-hidden="true">&trade;</span></span>
-          <span class="tap">Tap to tell us</span>
+          <span class="tap">Enter Ma&icirc;tre&nbsp;d&rsquo;</span>
         </a>
 
         <div class="status">
-          <p class="lead">Coming soon. Building demand only.</p>
-          <p><b>What&rsquo;cha got a taste for!</b> isn&rsquo;t just a question. It&rsquo;s what <i>Smart</i>Palate is. A craving, a crop, a chef&rsquo;s idea, a family recipe, a cause you believe in: whatever food can become, we connect it.</p>
-          <p>Our vision is <em><i>Viable Provisions Emergence (VPE)</i></em> across state lines, connecting what people want with the growers, grocers, restaurants, and delivery partners who can get it to them. <em><i>Viable Social Emergence (VSE)</i></em> helps find what people have a taste for, through social media and word of mouth.</p>
-          <p>Looking for a specific BBQ sauce, Gulf shrimp, or a taste from home? Tell us. We'll find who has it.</p>
-          <p>Requests from all 50 states are welcome. Help shape where we start.</p>
+          <p class="lead">Connecting the World of Food.</p>
+          <p><i>Smart</i>Palate is a food connectivity company dedicated to bringing people, businesses and opportunities together across the food industry.</p>
+          <p>We are building a simpler way to discover food, find resources, establish business relationships and connect with the people who make the food industry possible.</p>
+          <p class="lead note">We are currently building demand and developing our services. Ordering is not open yet.</p>
         </div>
 
         <div class="ice">
-          <h2>How it works</h2>
-          <ol>
-            <li><b>1</b><span>Pick what fits you: Find My Food, Organization Purchase, Food to Sell or Supporters.</span></li>
-            <li><b>2</b><span>Tell Ma&icirc;tre d&rsquo; what you want, or what you&rsquo;ve got.</span></li>
-            <li><b>3</b><span>It&rsquo;s counted. Nothing is sold or promised yet. We use it to know where to start.</span></li>
-          </ol>
+          <h2>One Industry. Connected.</h2>
+          <p class="ice-p">The food industry depends on people working together. From independent producers and restaurants to consumers, organizations and industry supporters, <i>Smart</i>Palate brings those relationships into focus.</p>
+          <p class="ice-p">Our purpose is to help participants discover opportunities and make meaningful connections.</p>
           <div class="lanes">
             <!-- each button shows its lane's slogan; the pointer resting on it shows who it's for (Nov 17) -->
             <a class="btn ghost lane" href="https://app.smartpalate.co/?lane=customer&ref=site" aria-label="Customers">
@@ -309,7 +315,7 @@
           <p class="copied" aria-live="polite"></p>
         </div>
 
-        <p class="badge">Veteran Owned &amp; <i>Family Operated</i></p>
+        <p class="badge">Veteran Owned</p>
       </div>
     </div>
   </div>
@@ -319,13 +325,27 @@
       <div class="wrap about">
         <div>
           <p class="kicker">About Us</p>
-          <h2>Veteran Owned &amp; <i>Family Operated</i>.</h2>
+          <h2>Veteran Owned.</h2>
           <p class="intro"><i>Smart</i>Palate is a family business started by a veteran who spent his career in logistics, the work of getting the right supplies to the right people at the right time, and built it after he retired.</p>
         </div>
         <div class="card">
           <p>Good food is out there: growers, fishermen, grocers and kitchens, scattered all over. What's missing is the connection. <i>Smart</i>Palate is built to make that connection, <span class="stamp-line">starting with <img class="inline-slogan" src="assets/tagline-stamp.png" alt="what'cha got a taste for!" width="835" height="206"></span></p>
-          <p>We don&rsquo;t run a store or stock warehouses. The producers stay the sellers; we&rsquo;re the matchmaker who checks them out and, when ordering opens, will connect the order and the delivery. Think of SmartPalate as Ma&icirc;tre d&rsquo; for food everywhere you are: you tell him what you&rsquo;re craving, and he knows exactly who to connect.</p>
+          <p>We don&rsquo;t run a store or stock warehouses. The producers stay the sellers; we&rsquo;re the matchmaker who checks them out and, when ordering opens, will connect the order and the delivery. Think of SmartPalate as Ma&icirc;tre d&rsquo; for food everywhere you are: you tell him what you&rsquo;re craving, and he looks for the right people to connect.</p>
           <p class="sign">— The <i>Smart</i>Palate family</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="serve">
+      <div class="wrap">
+        <h2>Who We Serve</h2>
+        <div class="serve">
+          <div class="card"><h3>Guests and Consumers</h3><p>Discover food and explore new culinary experiences.</p></div>
+          <div class="card"><h3>Independent Producers</h3><p>Connect with potential buyers, business resources and new opportunities.</p></div>
+          <div class="card"><h3>Restaurants and Food Businesses</h3><p>Discover suppliers, potential customers and industry support.</p></div>
+          <div class="card"><h3>Organizations and Institutions</h3><p>Explore food sourcing, procurement opportunities and supporting services.</p></div>
+          <div class="card"><h3>Distributors and Retailers</h3><p>Discover supply opportunities and establish new commercial relationships.</p></div>
+          <div class="card"><h3>Industry Supporters</h3><p>Connect with businesses that need transportation, equipment, technology, professional services and other essential resources.</p></div>
         </div>
       </div>
     </section>
@@ -339,13 +359,13 @@
         <div class="words">
           <div class="word"><b><i>Viable</i></b>
             <div class="sides">
-              <div class="side"><h4>For your table</h4><p>It has to be <strong class="hl">real and right</strong>. <strong class="hl">Real food from a seller who checks out</strong>, <strong class="hl">lawful where you live</strong>, <strong class="hl">lawful when it crosses state lines</strong>, and <strong class="hl">a price and a trip that make sense</strong>. If it doesn&rsquo;t add up, we don&rsquo;t bring it.</p></div>
-              <div class="side"><h4>For your business</h4><p><strong class="hl">Your name, your product, your way.</strong> We confirm what the law requires for each place you sell, so <strong class="hl">every order you take is one you can stand behind</strong>.</p></div>
+              <div class="side"><h3 class="sidehead">For your table</h3><p>It has to be <strong class="hl">real and right</strong>. <strong class="hl">Real food from a seller who checks out</strong>, <strong class="hl">lawful where you live</strong>, <strong class="hl">lawful when it crosses state lines</strong>, and <strong class="hl">a price and a trip that make sense</strong>. If it doesn&rsquo;t add up, we don&rsquo;t bring it.</p></div>
+              <div class="side"><h3 class="sidehead">For your business</h3><p><strong class="hl">Your name, your product, your way.</strong> We confirm what the law requires for each place you sell, so <strong class="hl">every order you take is one you can stand behind</strong>.</p></div>
             </div>
           </div>
           <div class="word"><b><i>Provisions</i></b>
             <div class="sides">
-              <div class="side"><h4>For your table</h4><p>Everything that feeds you: fresh catch, meats, produce, groceries, a simple prepared meal from a kitchen near you, even from a restaurant when you&rsquo;re out and about or in a new area, at your door or ready for pickup. And the specialties you can&rsquo;t find where you live:</p>
+              <div class="side"><h3 class="sidehead">For your table</h3><p>Everything that feeds you: fresh catch, meats, produce, groceries, a simple prepared meal from a kitchen near you, even from a restaurant when you&rsquo;re out and about or in a new area, at your door or ready for pickup. And the specialties you can&rsquo;t find where you live:</p>
                 <ul class="specialties">
                   <li><b>Authentic seasonings and spice blends</b>, the real Cajun and Creole kind</li>
                   <li><b>Small-batch hot sauces, dark roux, fil&eacute; and cane syrup</b></li>
@@ -354,13 +374,13 @@
                   <li><b>Boudin, andouille and smoked meats</b> from inspected kitchens</li>
                 </ul>
                 <p>Each comes within what the law allows: some travel anywhere, and some stay close to home.</p></div>
-              <div class="side"><h4>For your business</h4><p>If you <strong class="hl">grow it, catch it, cook it, stock it, pack it or deliver it</strong>, there&rsquo;s a place for you. <strong class="hl">A shrimper&rsquo;s catch, a grocer&rsquo;s shelf, a restaurant&rsquo;s plate, a smokehouse&rsquo;s sausage</strong>: <i>Smart</i>Palate brings you <strong class="hl">customers who are already asking</strong>.</p></div>
+              <div class="side"><h3 class="sidehead">For your business</h3><p>If you <strong class="hl">grow it, catch it, cook it, stock it, pack it or deliver it</strong>, there&rsquo;s a place for you. <strong class="hl">A shrimper&rsquo;s catch, a grocer&rsquo;s shelf, a restaurant&rsquo;s plate, a smokehouse&rsquo;s sausage</strong>: <i>Smart</i>Palate helps you <strong class="hl">discover demand from potential customers</strong>.</p></div>
             </div>
           </div>
           <div class="word"><b><i>Emergence</i></b>
             <div class="sides">
-              <div class="side"><h4>For your table</h4><p>We take your request and <strong class="hl">bring it together</strong>, <strong class="hl">from everything around you or from anywhere in the US</strong>. The more people answer <em class="hl">&ldquo;What&rsquo;cha got a taste for!&rdquo;</em>, the more <i>Smart</i>Palate focuses on <strong class="hl">getting it done, closer to home</strong>.</p></div>
-              <div class="side"><h4>For your business</h4><p><strong class="hl">Demand comes to you, counted and organized.</strong> Many households and kitchens can add up to <strong class="hl">one order that makes the trip worth it</strong>, and <strong class="hl">you stay the seller</strong>.</p></div>
+              <div class="side"><h3 class="sidehead">For your table</h3><p>We take your request and <strong class="hl">bring it together</strong>, <strong class="hl">from nearby sources or across state lines, where lawful and available</strong>. The more people answer <em class="hl">&ldquo;What&rsquo;cha got a taste for!&rdquo;</em>, the more <i>Smart</i>Palate focuses on <strong class="hl">getting it done, closer to home</strong>.</p></div>
+              <div class="side"><h3 class="sidehead">For your business</h3><p><strong class="hl">Demand comes to you, counted and organized.</strong> Many households and kitchens can add up to <strong class="hl">one order that makes the trip worth it</strong>, and <strong class="hl">you stay the seller</strong>.</p></div>
             </div>
           </div>
         </div>
@@ -377,20 +397,20 @@
         <div class="words">
           <div class="word"><b><i>Viable</i></b>
             <div class="sides">
-              <div class="side"><h4>For your table</h4><p>It has to be <strong class="hl">real</strong>. <strong class="hl">A like isn&rsquo;t counted as demand.</strong> Link taps and shares show us interest. <strong class="hl">A food request with a confirmed email</strong> tells us what someone is actually looking for.</p></div>
-              <div class="side"><h4>For your business</h4><p><strong class="hl">We only look at what you show us.</strong> No scraping, no unsolicited private messages. Ask us to look at <strong class="hl">one social media page</strong> and see <strong class="hl">what we may be able to help with</strong>.</p></div>
+              <div class="side"><h3 class="sidehead">For your table</h3><p>It has to be <strong class="hl">real</strong>. <strong class="hl">A like isn&rsquo;t counted as demand.</strong> Link taps and shares show us interest. <strong class="hl">A food request with a confirmed email</strong> tells us what someone is actually looking for.</p></div>
+              <div class="side"><h3 class="sidehead">For your business</h3><p><strong class="hl">We only look at what you show us.</strong> No scraping, no unsolicited private messages. Ask us to look at <strong class="hl">one social media page</strong> and see <strong class="hl">what we may be able to help with</strong>.</p></div>
             </div>
           </div>
           <div class="word"><b><i>Social</i></b>
             <div class="sides">
-              <div class="side"><h4>For your table</h4><p>Food talk is everywhere: <strong class="hl">a craving, a taste from back home, a crawfish boil you&rsquo;re planning</strong>. Share it, and tell Ma&icirc;tre d&rsquo;. That&rsquo;s where it starts.</p></div>
-              <div class="side"><h4>For your business</h4><p>Your guests already talk about you. <strong class="hl">One shared link</strong> lets them bring their friends, and lets us see <strong class="hl">where interest and requests are coming from</strong>.</p></div>
+              <div class="side"><h3 class="sidehead">For your table</h3><p>Food talk is everywhere: <strong class="hl">a craving, a taste from back home, a crawfish boil you&rsquo;re planning</strong>. Share it, and tell Ma&icirc;tre d&rsquo;. That&rsquo;s where it starts.</p></div>
+              <div class="side"><h3 class="sidehead">For your business</h3><p>Your guests already talk about you. <strong class="hl">One shared link</strong> lets them bring their friends, and lets us see <strong class="hl">where interest and requests are coming from</strong>.</p></div>
             </div>
           </div>
           <div class="word"><b><i>Emergence</i></b>
             <div class="sides">
-              <div class="side"><h4>For your table</h4><p>Every answer to <em class="hl">&ldquo;What&rsquo;cha got a taste for!&rdquo;</em> adds up. <strong class="hl">Enough of them in one place show us where to start.</strong> That helps VPE know where to begin making connections.</p></div>
-              <div class="side"><h4>For your business</h4><p><strong class="hl">Demand shows up as people asking</strong>, not just likes. When it adds up, <strong class="hl">VPE connects them to you</strong>, and you stay the seller.</p></div>
+              <div class="side"><h3 class="sidehead">For your table</h3><p>Every answer to <em class="hl">&ldquo;What&rsquo;cha got a taste for!&rdquo;</em> adds up. <strong class="hl">Enough of them in one place show us where to start.</strong> That helps VPE know where to begin making connections.</p></div>
+              <div class="side"><h3 class="sidehead">For your business</h3><p><strong class="hl">Demand shows up as people asking</strong>, not just likes. When it adds up, <strong class="hl">VPE works to connect that demand with your business</strong>, and you stay the seller.</p></div>
             </div>
           </div>
         </div>
@@ -398,27 +418,37 @@
       </div>
     </section>
 
-    <section id="partners">
+    <section id="business">
+      <span id="partners" aria-hidden="true"></span>
       <div class="wrap partners">
         <div>
-          <p class="kicker">Growers, grocers, restaurants &amp; delivery partners</p>
+          <p class="kicker">Business Inquiries</p>
           <h2>Let producers, produce!<sup class="tm">&trade;</sup></h2>
-          <p class="intro">You keep doing what you do best. You stay the seller, and <i>Smart</i>Palate connects you with the people asking for what you have.</p>
+          <p class="intro"><i>Smart</i>Palate welcomes inquiries from businesses, producers, organizations and service providers interested in commercial connectivity across the food industry.</p>
           <a class="btn producer-btn" href="https://app.smartpalate.co/?lane=producer&ref=site">Tell us what&rsquo;cha got</a>
         </div>
         <div class="card">
-          <p>We're lining up the people who can bring what folks are asking for. If that's you, we'd love to hear from you. Help the food industry another way, like delivery, packaging or a service? Tell us under Supporters.</p>
-          <a class="btn outline" href="mailto:smartpalate@yahoo.com?subject=Partnering%20with%20SmartPalate">Email us</a>
+          <p>Contact <i>Smart</i>Palate to discuss your organization&rsquo;s needs.</p>
+          <a class="btn outline" href="mailto:smartpalate@yahoo.com?subject=Business%20inquiry">Email us</a>
         </div>
+      </div>
+    </section>
+
+    <section id="commitment">
+      <div class="wrap">
+        <h2>Our Commitment</h2>
+        <p class="intro">Integrity is the foundation of our business. We believe meaningful connections begin with accountability, respect and trust.</p>
+        <p class="closer"><em><i>Smart</i>Palate Is Integrity-Connecting Trust-Even When No One&rsquo;s Looking!</em></p>
       </div>
     </section>
 
     <section class="who" id="contact">
       <div class="wrap">
-        <p class="kicker">Help shape where we start</p>
-        <h2>Tell us. <i>We're listening</i>.</h2>
-        <p class="intro">Send a request for any food you want, for your home or for your organization, from any of the 50 states. A request isn't an order, and nothing is charged. It tells us where the demand is.</p>
-        <a class="btn slogan-btn" href="https://app.smartpalate.co/?lane=customer&ref=site" aria-label="What'cha got a taste for! Send a request"><img src="assets/tagline-button.png" alt="" width="787" height="158"></a>
+        <p class="kicker">Meet Ma&icirc;tre&nbsp;d&rsquo;</p>
+        <h2>How can I be of food service?</h2>
+        <a class="btn slogan-btn" href="https://app.smartpalate.co/?lane=customer&ref=site" aria-label="What'cha got a taste for! Enter Maître d'"><img src="assets/tagline-button.png" alt="" width="787" height="158"></a>
+        <p><a class="btn" href="https://app.smartpalate.co/?lane=customer&ref=site">Enter Ma&icirc;tre&nbsp;d&rsquo;</a></p>
+        <p class="intro center">We are currently building demand and developing our services. Ordering is not open yet.</p>
         <p class="reach">Know someone who&rsquo;d want this?</p>
         <button class="btn outline play tellem" type="button" data-share>Tell&rsquo;em</button>
         <p class="copied" aria-live="polite"></p>
@@ -431,10 +461,13 @@
   <div class="sky">
     <footer class="wrap">
       <div class="row">
-        <span>© 2026 <i>Smart</i>Palate, LLC</span>
+        <span><i>Smart</i>Palate &middot; Veteran Owned &middot; © 2026 <i>Smart</i>Palate, LLC</span>
         <nav aria-label="Footer">
-          <a href="https://app.smartpalate.co/legal/terms">Terms</a>
-          <a href="https://app.smartpalate.co/legal/privacy">Privacy</a>
+          <a href="#about">About Us</a>
+          <a href="#business">Business Inquiries</a>
+          <a href="#contact">Contact</a>
+          <a href="https://app.smartpalate.co/legal/privacy">Privacy Policy</a>
+          <a href="https://app.smartpalate.co/legal/terms">Terms of Use</a>
           <a href="https://www.facebook.com/profile.php?id=61592548000159" target="_blank" rel="noopener">Facebook</a>
           <a href="https://www.instagram.com/smartpalatellc/" target="_blank" rel="noopener">Instagram</a>
           <a href="mailto:smartpalate@yahoo.com">smartpalate@yahoo.com</a>
