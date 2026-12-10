@@ -1,758 +1,279 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SmartPalate — What'cha got a taste for!</title>
-  <meta name="description" content="SmartPalate is a veteran-owned food connectivity company bringing people, businesses and opportunities together across the food industry.">
-  <link rel="canonical" href="https://smartpalate.co/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="SmartPalate">
-  <meta property="og:url" content="https://smartpalate.co/">
-  <meta property="og:title" content="SmartPalate — What'cha got a taste for!">
-  <meta property="og:description" content="A veteran-owned food connectivity company bringing people, businesses and opportunities together across the food industry.">
-  <meta property="og:image" content="https://smartpalate.co/assets/social-preview-maitre-d.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="SmartPalate MAÎTRE D' logo: what'cha got a taste for!">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0a143e">
-  <link rel="icon" type="image/png" href="assets/icon-192.png">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --sky: #0a143e;
-      --sky-2: #13235c;
-      --cream: #fdf8ee;
-      --ink: #14213d;
-      --muted: #3f4f68;
-      --sun: #f6a932;
-      --blue: #2f72c4;
-      --green: #6f9e3a;
-      --on-sky: #dbe3ef;
-      --on-sky-soft: #aebbd0;
-      --line: #eadfca;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--sky);
-      color: var(--ink);
-      font: 400 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; }
-    .serif { font-family: Fraunces, Georgia, serif; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-
-    /* Night sky */
-    .sky {
-      position: relative;
-      overflow: hidden;
-      color: var(--on-sky);
-      background:
-        radial-gradient(1px 1px at 12% 18%, #fff9 50%, transparent 51%),
-        radial-gradient(1px 1px at 28% 62%, #fff7 50%, transparent 51%),
-        radial-gradient(1.5px 1.5px at 44% 12%, #fffa 50%, transparent 51%),
-        radial-gradient(1px 1px at 61% 40%, #fff6 50%, transparent 51%),
-        radial-gradient(1.5px 1.5px at 77% 22%, #fff9 50%, transparent 51%),
-        radial-gradient(1px 1px at 88% 70%, #fff7 50%, transparent 51%),
-        radial-gradient(1px 1px at 8% 84%, #fff6 50%, transparent 51%),
-        radial-gradient(1px 1px at 53% 88%, #fff6 50%, transparent 51%),
-        radial-gradient(1.5px 1.5px at 94% 8%, #fff8 50%, transparent 51%),
-        radial-gradient(ellipse at 50% 0%, var(--sky-2), var(--sky) 70%);
-    }
-    .space { background: radial-gradient(ellipse at 50% 30%, #0d1846 0%, #070d2b 55%, #03061a 100%); }
-    #stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .space > .wrap { position: relative; }
-    header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
-    .brand img { width: 52px; height: 52px; border-radius: 50%; }
-    .brand span { font: 800 26px/1 Fraunces, Georgia, serif; letter-spacing: .2px; }
-    .btn {
-      display: inline-block; text-decoration: none; text-align: center;
-      font-weight: 800; border-radius: 999px; padding: 14px 26px;
-      background: var(--sun); color: var(--ink);
-      box-shadow: 0 6px 20px #f6a93240;
-      transition: transform .15s ease, box-shadow .15s ease;
-    }
-    .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 26px #f6a93255; }
-    .btn.small { padding: 9px 16px; font-size: 14px; box-shadow: none; }
-    .btn.outline { background: transparent; color: var(--ink); border: 2px solid var(--ink); box-shadow: none; }
-
-    .menu { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 18px; }
-    .menu a { color: var(--on-sky); text-decoration: none; font-weight: 600; font-size: 15px; padding: 6px 0; border-bottom: 2px solid transparent; }
-    .menu a:hover { color: #fff; border-bottom-color: var(--sun); }
-
-    .hero { text-align: center; padding: 8px 0 56px; }
-    .stage { position: relative; width: min(680px, 100%); margin: 0 auto; }
-    .stage canvas { position: absolute; left: 50%; top: -18%; width: 190%; height: 175%; transform: translateX(-50%); pointer-events: none;
-      -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 92%), linear-gradient(to right, transparent 4%, #000 24%, #000 76%, transparent 96%);
-      -webkit-mask-composite: source-in;
-      mask-image: linear-gradient(to bottom, #000 62%, transparent 92%), linear-gradient(to right, transparent 4%, #000 24%, #000 76%, transparent 96%);
-      mask-composite: intersect; }
-    .hero .figure { position: relative; width: min(420px, 82vw); height: auto; display: block; margin: 0 auto; }
-    /* the Maitre d' floats gently, as if weightless above the Earth */
-    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-    .hero .figure { animation: float 5s ease-in-out infinite; will-change: transform; }
-    @media (prefers-reduced-motion: reduce) { .hero .figure { animation: none; } }
-    /* Nov 17: the Maitre d' is off the website for now; his space stays open sky above the Earth,
-       and the Earth's horizon is set from it */
-    .hero .figure.sky-space { width: min(300px, 64vw); aspect-ratio: 1; height: auto; margin: 10px auto 34px; animation: none; }
-    /* "SmartPalate" in Mr. Parker's style #4: classic italic, "Smart" white, "Palate" gold */
-    .sp-name { position: relative; margin: -14px auto 12px; color: #fff; text-shadow: 0 2px 10px #000a;
-      font: italic 700 clamp(36px, 8vw, 50px)/1.1 "Playfair Display", Georgia, serif; }
-    .sp-name span { color: var(--sun); }
-    /* Nov 17, matching the app: slogan buttons with a pop-up label, and a bold centered "Tell'em" */
-    .ice .lanes .btn.lane { position: relative; display: flex; align-items: center; justify-content: center; min-height: 58px; padding: 10px 14px; }
-    .ice .lanes .btn.lane img { display: block; width: 100%; height: auto; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
-    .ice .lanes .btn.lane img.short { width: 62%; }
-    .ice .lanes .btn.lane .who { position: absolute; left: 50%; top: 100%; margin-top: 8px; transform: translateX(-50%); z-index: 5;
-      white-space: nowrap; border-radius: 999px; background: var(--sun); color: var(--ink); padding: 4px 12px;
-      font: 700 14px/1.2 Fraunces, Georgia, serif; box-shadow: 0 4px 12px rgba(0,0,0,.4); opacity: 0; pointer-events: none; transition: opacity .15s ease; }
-    .ice .lanes .btn.lane:hover .who, .ice .lanes .btn.lane:focus-visible .who { opacity: 1; }
-    /* room under the buttons for that label, so it never covers "Know someone who'd want this?" */
-    .ice .lanes + .ask { margin-top: 52px; }
-    /* Nov 17, spacing (a friend's feedback): room between paragraphs in the About card */
-    .about .card p + p { margin-top: 12px; }
-    @media (max-width: 520px) {
-      /* the slogan buttons stack on phones so the slogans are big enough to read */
-      .hero .ice div.lanes { grid-template-columns: 1fr; gap: 14px; }
-      .hero .ice div.lanes .btn.lane { min-height: 62px; }
-      .hero .ice div.lanes .btn.lane img { width: 82%; }
-      .hero .ice div.lanes .btn.lane img.short { width: 52%; }
-      .hero .ice div.lanes + .ask { margin-top: 48px; }
-      /* less empty sky between the menu and the Earth */
-      .hero .figure.sky-space { width: 46vw; margin-top: 0; margin-bottom: 22px; }
-      /* a little air under each word */
-      .word { gap: 8px; }
-      .word b { margin-bottom: 2px; }
-    }
-    .btn.tellem { display: block; margin-left: auto; margin-right: auto; text-align: center; font-size: 19px; font-weight: 900; letter-spacing: -.01em; }
-    .hero .tagline { width: min(460px, 86vw); height: auto; display: block; margin: 6px auto 0; }
-    .hero h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    .status { max-width: 560px; margin: 22px auto 0; }
-    .status .lead { color: #fff; font-weight: 800; font-size: 18px; line-height: 1.45; margin: 0; }
-    .status p { margin: 10px 0 0; color: var(--on-sky-soft); }
-    .status .lead.note { margin-top: 14px; }
-    .status em { color: #fff; font-weight: 800; }
-    .hero .tagline-link, .hero .status, .hero .btn, .hero .badge { position: relative; }
-    .tagline-link { display: inline-block; text-decoration: none; border-radius: 18px; padding: 0 10px 8px; transition: transform .2s ease, filter .2s ease; }
-    .tagline-link:hover, .tagline-link:focus-visible { transform: scale(1.04); filter: drop-shadow(0 0 14px #f6a93288); }
-    .tagline-link .tap { display: inline-block; margin-top: 4px; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--sun); border: 1.5px solid #f6a93299; border-radius: 999px; padding: 5px 14px; }
-    .tagline-link:hover .tap { background: var(--sun); color: var(--ink); }
-    .slogan-btn { padding: 12px 30px 10px; line-height: 0; }
-    .slogan-btn img { width: 230px; height: auto; display: block; }
-    .hero .btn { margin-top: 26px; }
-    /* The icebreaker: what to expect, what to do, and play it forward (Mr. Parker, Nov 15) */
-    .ice { position: relative; max-width: 460px; margin: 26px auto 0; padding: 22px 22px 18px; text-align: left;
-      border-radius: 24px; border: 2px solid #f6a93273; background: #060e2099; }
-    .ice h2 { margin: 0; text-align: center; color: #fff; font: 800 22px/1.2 Fraunces, Georgia, serif; }
-    .ice ol { list-style: none; margin: 14px 0 0; padding: 0; }
-    .ice li { display: flex; gap: 12px; align-items: flex-start; margin: 10px 0 0; color: var(--on-sky-soft); font-weight: 700; line-height: 1.4; }
-    .ice li b { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--sun); color: var(--ink);
-      display: grid; place-items: center; font-size: 14px; }
-    .ice .lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-    .ice .lanes .btn { margin: 0; padding: 12px 10px; font: 800 18px/1 Fraunces, Georgia, serif; }
-    .ice .lanes .btn.ghost { background: transparent; color: #fff; border: 2px solid var(--sun); box-shadow: none; }
-    .ice .ask { margin: 18px 0 8px; text-align: center; color: #fff; font-weight: 700; }
-    .play { display: block; margin: 0 auto; border: 0; cursor: pointer; font: inherit; font-weight: 800; }
-    .hero .ice .btn.play { margin-top: 0; }
-    .copied { min-height: 1.3em; margin: 8px 0 0; text-align: center; font-size: 14px; font-weight: 700; color: var(--on-sky-soft); }
-    #contact .copied { color: var(--muted); }
-    .badge {
-      margin: 22px 0 0; font-size: 12px; font-weight: 800;
-      letter-spacing: .18em; text-transform: uppercase; color: var(--sun);
-    }
-
-    /* Cream sections */
-    main { background: var(--cream); }
-    section { padding: 64px 0; border-top: 1px solid var(--line); }
-    section:first-child { border-top: 0; }
-    h2 { font: 800 clamp(28px, 5vw, 38px)/1.1 Fraunces, Georgia, serif; margin: 0 0 8px; color: var(--ink); }
-    .kicker { font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--blue); margin: 0 0 10px; }
-    .intro { color: var(--muted); max-width: 640px; margin: 0; font-size: 17px; }
-
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
-    .step { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
-    .num {
-      width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
-      font: 800 18px/1 Fraunces, Georgia, serif; color: #fff; margin-bottom: 12px;
-    }
-    .step:nth-child(1) .num { background: var(--sun); color: var(--ink); }
-    .step:nth-child(2) .num { background: var(--blue); }
-    .step:nth-child(3) .num { background: var(--green); }
-    .step h3 { margin: 0 0 6px; font: 800 19px/1.25 Fraunces, Georgia, serif; }
-    .step p { margin: 0; color: var(--muted); }
-
-    .words { margin-top: 34px; display: grid; gap: 14px; }
-    .word { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); }
-    .word b { font: 800 22px/1.2 Fraunces, Georgia, serif; }
-    .word:nth-child(1) b { color: var(--sun); }
-    .word:nth-child(2) b { color: var(--blue); }
-    .word:nth-child(3) b { color: var(--green); }
-    .word p { margin: 0; color: var(--muted); }
-    .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
-    .side h3.sidehead { margin: 0 0 6px; font: 800 12px/1.2 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
-    .side p + p { margin-top: 8px; }
-    .specialties { margin: 8px 0; padding-left: 18px; color: var(--muted); }
-    .specialties li { margin: 3px 0; }
-    .specialties b, .hl { font: inherit; font-weight: 700; font-style: italic; }
-    /* each word's highlights in its own color (darker shades of sun, blue and green, readable on cream) */
-    .word:nth-child(1) .hl { color: #a85d06; }
-    .word:nth-child(2) .hl, .word:nth-child(2) .specialties b { color: #2a63ad; }
-    .word:nth-child(3) .hl { color: #4a7a1c; }
-    .ice .ice-p { margin: 12px 0 0; color: var(--on-sky-soft); font-weight: 600; line-height: 1.5; }
-    .serve { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
-    .serve .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
-    .serve h3 { margin: 0 0 6px; font: 800 18px/1.25 Fraunces, Georgia, serif; color: var(--ink); }
-    .serve p { margin: 0; color: var(--muted); }
-    @media (max-width: 760px) { .serve { grid-template-columns: 1fr; } }
-    .intro.center { margin: 14px auto 0; }
-    .closer { margin-top: 22px; font-weight: 800; color: var(--ink); }
-
-    .partners { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; }
-    .partners .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
-    .partners .card p { margin: 0 0 16px; color: var(--muted); }
-
-    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
-    .about .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
-    .about .card p { margin: 0; color: var(--muted); }
-    .about .sign { margin-top: 14px !important; font: italic 600 16px/1.4 Fraunces, Georgia, serif; color: var(--ink) !important; }
-    .stamp-line { white-space: nowrap; }
-    .inline-slogan { display: inline-block; vertical-align: -12px; width: 200px; height: auto; margin: -14px 0 -10px -2px; transform: rotate(3.5deg); transform-origin: center; }
-    .reach { margin: 18px 0 0; color: var(--muted); font-size: 15px; }
-    .reach a { color: var(--blue); font-weight: 600; }
-
-    .who { text-align: center; }
-    .who .intro { margin: 0 auto; }
-    .who .btn { margin-top: 24px; }
-
-    footer { color: var(--on-sky-soft); font-size: 14px; padding: 28px 0 36px; }
-    footer .row { display: flex; flex-wrap: wrap; gap: 10px 18px; justify-content: space-between; align-items: center; }
-    footer nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
-    footer a { text-decoration: none; }
-    footer a:hover { color: var(--sun); text-decoration: underline; }
-    .slogan { font-style: italic; color: var(--on-sky); }
-    .credit { margin: 14px 0 0; font-size: 12px; opacity: .7; }
-
-    @media (max-width: 760px) {
-      .steps { grid-template-columns: 1fr; }
-      .partners, .about { grid-template-columns: 1fr; }
-      header.top { flex-direction: column; gap: 6px; }
-      .menu { justify-content: center; gap: 2px 16px; }
-      .menu a { font-size: 14px; }
-      .word { grid-template-columns: 1fr; gap: 4px; }
-      .sides { grid-template-columns: 1fr; }
-      section { padding: 48px 0; }
-      .brand span { font-size: 22px; }
-    }
-    /* ™: claimed marks of SmartPalate, LLC (nothing federally registered yet, so never ®) */
-    sup.tm { font-size: .45em; vertical-align: super; margin-left: 1px; font-weight: 600; }
-    .tm-note { font-size: 11px; opacity: .6; margin: 10px 0 0; line-height: 1.4; }
-    .tm-wrap { position: relative; display: block; width: min(460px, 86vw); margin: 6px auto 0; }
-    .hero .tm-wrap .tagline { margin: 0; }
-    .tm-art { position: absolute; left: 99%; top: 16%; font-size: 12px; font-weight: 700; color: #fff8ec; z-index: 2; }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartPalate | Connecting the world of food</title>
+<meta name="description" content="SmartPalate is a food connectivity company. We connect guests, producers, restaurants, businesses and institutions across the food industry, and our standard is to check sellers against the official record before we connect. Veteran owned.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartPalate">
+<meta property="og:title" content="SmartPalate | Connecting the world of food">
+<meta property="og:description" content="SmartPalate is a food connectivity company. We connect guests, producers, restaurants, businesses and institutions across the food industry, and our standard is to check sellers against the official record before we connect. Veteran owned.">
+<meta property="og:image" content="https://smartpalate.co/assets/social-preview-maitre-d.png">
+<meta property="og:url" content="https://smartpalate.co/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a143e">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://smartpalate.co/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"SmartPalate","legalName":"SmartPalate, LLC","url":"https://smartpalate.co/","logo":"https://smartpalate.co/assets/logo.png","email":"info@smartpalate.co","slogan":"What'cha got a taste for!","founder":{"@type":"Person","name":"Ralph C. Parker Jr."},"address":{"@type":"PostalAddress","addressRegion":"LA","addressCountry":"US"},"sameAs":["https://www.facebook.com/profile.php?id=61592548000159","https://www.instagram.com/smartpalatellc/"]}
+</script>
 </head>
 <body>
-  <div class="sky space">
-    <canvas id="stars" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap"><span>Veteran owned &middot; Family operated &middot; <span class="hide-sm">A Louisiana company serving the United States</span></span><a href="mailto:info@smartpalate.co">info@smartpalate.co</a></div></div>
+<header class="site">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="SmartPalate home">
+      <img src="assets/logo.png" alt="" width="40" height="40">
+      <span class="wordmark"><span class="s">Smart</span><span class="p">Palate</span></span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul id="menu">
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="standards.html">Our standard</a></li>
+      <li><a href="company.html">Company</a></li>
+      <li><a href="business.html">For business</a></li>
+      <li><a href="investors.html">Investors</a></li>
+    </ul>
+    <a class="btn btn-gold" href="https://app.smartpalate.co/?ref=site">Enter Maître d' <span class="arrow">&rarr;</span></a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero on-dark" aria-labelledby="hero-title" style="padding:0">
+    <canvas id="net" aria-hidden="true"></canvas>
     <div class="wrap">
-      <header class="top">
-        <a class="brand" href="/" aria-label="SmartPalate home">
-          <img src="assets/logo.png" alt="" width="40" height="40">
-        </a>
-        <nav class="menu" aria-label="Main">
-          <a href="/">Home</a>
-          <a href="#about">About Us</a>
-          <a href="#serve">Who We Serve</a>
-          <a href="#business">Business Inquiries</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </header>
-
-      <div class="hero">
-        <div class="stage">
-          <canvas id="web" aria-hidden="true"></canvas>
-          <div class="figure sky-space" aria-hidden="true"></div>
+      <div>
+        <p class="eyebrow">Food industry connectivity</p>
+        <h1 id="hero-title">Connecting the world <em>of food.</em></h1>
+        <p class="lead">SmartPalate brings people, producers, businesses and institutions together across the food industry, from the farm and the dock to the kitchen and the table. Our standard: we check a seller against the official record before we connect you, and if a fact isn't confirmed, we say so.</p>
+        <div class="ctas">
+          <a class="btn btn-gold" href="https://app.smartpalate.co/?ref=site">What'cha got a taste for! <span class="arrow">&rarr;</span></a>
+          <a class="btn btn-ghost" href="business.html">Business inquiries</a>
         </div>
-        <p class="sp-name">Smart<span>Palate</span></p>
-        <h1>What'cha got a taste for!&trade;</h1>
-        <a class="tagline-link" href="https://app.smartpalate.co/?lane=customer&ref=site" aria-label="What'cha got a taste for! Enter Maître d'">
-          <span class="tm-wrap"><img class="tagline" src="assets/tagline.png" width="787" height="158" alt=""><span class="tm-art" aria-hidden="true">&trade;</span></span>
-          <span class="tap">Enter Ma&icirc;tre&nbsp;d&rsquo;</span>
-        </a>
-
-        <div class="status">
-          <p class="lead">Connecting the World of Food.</p>
-          <p><i>Smart</i>Palate is a food connectivity company dedicated to bringing people, businesses and opportunities together across the food industry.</p>
-          <p>We are building a simpler way to discover food, find resources, establish business relationships and connect with the people who make the food industry possible.</p>
-          <p class="lead note">We are currently building demand and developing our services. Ordering is not open yet.</p>
+        <div class="trust"><span>Veteran owned</span><span>Family operated</span><span>Checked before connected</span><span>We'll assist if possible</span></div>
+      </div>
+      <div class="stage">
+        <div class="portrait"><img src="assets/maitre-d-character.webp" alt="Maître d', SmartPalate's host, holding a golden serving dome" width="1086" height="1448"></div>
+        <div class="bubble" role="note">
+          <h2 class="sr">What'cha got a taste for!</h2>
+          <img src="assets/tagline.png" alt="" width="787" height="158">
         </div>
-
-        <div class="ice">
-          <h2>One Industry. Connected.</h2>
-          <p class="ice-p">The food industry depends on people working together. From independent producers and restaurants to consumers, organizations and industry supporters, <i>Smart</i>Palate brings those relationships into focus.</p>
-          <p class="ice-p">Our purpose is to help participants discover opportunities and make meaningful connections.</p>
-          <div class="lanes">
-            <!-- each button shows its lane's slogan; the pointer resting on it shows who it's for (Nov 17) -->
-            <a class="btn ghost lane" href="https://app.smartpalate.co/?lane=customer&ref=site" aria-label="Customers">
-              <img src="assets/tagline.png" alt="" width="787" height="158"><span class="who" aria-hidden="true">Customers</span>
-            </a>
-            <a class="btn ghost lane" href="https://app.smartpalate.co/?lane=producer&ref=site" aria-label="Producers">
-              <img class="short" src="assets/tagline-producer.png" alt="" width="480" height="158"><span class="who" aria-hidden="true">Producers</span>
-            </a>
-          </div>
-          <p class="ask">Know someone who&rsquo;d want this?</p>
-          <button class="btn play tellem" type="button" data-share>Share SmartPalate</button>
-          <p class="copied" aria-live="polite"></p>
-        </div>
-
-        <p class="badge">Veteran Owned</p>
       </div>
     </div>
+  </section>
+
+  <div class="notice"><div class="wrap"><span class="dot"></span><span><b>Now building connections across the United States.</b> Tell Maître d' what you need. Requests are open now; ordering opens one lane at a time, and nothing is ordered or charged without your OK.</span></div></div>
+
+  <section class="tight" aria-label="SmartPalate at a glance">
+    <div class="wrap">
+      <div class="facts reveal">
+        <div><b>$2.58 trillion</b><span>U.S. food spending in 2024, the market we connect (<a href="https://www.ers.usda.gov/data-products/food-dollar/summary-findings">USDA Economic Research Service</a>)</span></div>
+        <div><b>State by state</b><span>Each state's public-records law confirmed from the state's own official site, so a seller check has a lawful path to the official answer. More states added as each is confirmed.</span></div>
+        <div><b>Zero</b><span>Food we carry. The seller delivers, you pick up, or a licensed courier does. We connect.</span></div>
+        <div><b>One standard</b><span>Checked before connected. If a fact isn't confirmed, we say so and keep looking.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark on-dark" aria-labelledby="md-title">
+    <div class="wrap two-col">
+      <div class="reveal">
+        <p class="eyebrow">Meet Maître d'</p>
+        <h2 id="md-title">Not a search box. A host.</h2>
+        <p class="lead" style="margin-top:18px">A great maître d' knows the room, asks the one question that matters, and seats you where you'll be glad you sat. Ours does the same for food: what you want, cooked or raw, how much, when, how close, and how it gets to you.</p>
+        <div class="checks" style="margin-top:28px">
+          <div class="check"><span class="tick">&#10003;</span><div><b>Asks what's missing, once</b><span>One clear question at a time. Never the same question twice.</span></div></div>
+          <div class="check"><span class="tick">&#10003;</span><div><b>Checks before suggesting</b><span>Permits, licenses and inspections, from the official public record.</span></div></div>
+          <div class="check"><span class="tick">&#10003;</span><div><b>A person stands behind it</b><span>Our team reviews connections. You are never left with a machine.</span></div></div>
+        </div>
+      </div>
+      <div class="convo reveal" aria-label="Example conversation with Maître d'">
+        <div class="bar"><img src="assets/maitre-d-character.webp" alt=""><span><b style="color:#fff">Maître d'</b> &middot; SmartPalate</span></div>
+        <div class="msg guest">Shrimp étouffée dinner for 4 tonight from a restaurant near 70501. I'll pick up.</div>
+        <div class="msg md">Gotcha. Shrimp étouffée for 4 near 70501, picked up by you. About what time would you like to pick it up?</div>
+        <div class="msg guest">6:30.</div>
+        <div class="msg match"><b>Example match</b> &middot; Cajun restaurant, 3 miles<br><span class="ok">&#10003; Food service permit active</span> &middot; <span class="ok">&#10003; Last inspection passed</span><br>Price and 6:30 pickup confirmed by the restaurant.</div>
+        <div class="msg guest">I want to make a peach cobbler for dessert too.</div>
+        <div class="msg md">Gotcha. I found your nearest grocery store, 2 miles from 70501, and built your cart for a cobbler for 4.</div>
+        <div class="msg match cart"><b>Your grocery cart</b> &middot; grocery store, 2 miles
+          <ul><li>Fresh peaches, 2 lb</li><li>All-purpose flour</li><li>Granulated sugar</li><li>Unsalted butter</li><li>Ground cinnamon</li><li>Vanilla ice cream, 1 pint</li></ul>
+          Prices from the store before you confirm.</div>
+        <div class="msg md">Would you like to pick these up, or have them delivered?</div>
+        <div class="typing" aria-hidden="true"></div>
+        <p class="note">Illustration of how a request flows. Names and results are examples.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="split-head">
+        <div><p class="eyebrow">How it works</p><h2 id="how-title">Four steps. No guesswork.</h2></div>
+        <p>The same discipline a logistics officer brings to a supply chain, applied to every plate. <a href="how-it-works.html" style="color:var(--gold-deep);font-weight:600">See how it works for you &rarr;</a></p>
+      </div>
+      <div class="steps reveal">
+        <div class="step"><h3>Tell Maître d'</h3><p>What you have a taste for, or what you need for your business. In your own words.</p></div>
+        <div class="step"><h3>One right question</h3><p>Cooked or raw, how much, when, how close, pickup or delivery. Only what's missing.</p></div>
+        <div class="step"><h3>We check the record</h3><p>We check sellers against state, local and federal public sources where they publish, with dates.</p></div>
+        <div class="step"><h3>You connect</h3><p>You deal with the seller directly, with the price confirmed by the seller before anything is final.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="white" aria-labelledby="serve-title">
+    <div class="wrap">
+      <div class="split-head">
+        <div><p class="eyebrow">Who we serve</p><h2 id="serve-title">The whole food industry.</h2></div>
+        <p>For the people who enjoy food, the businesses that provide it, and the organizations and supporters that make it possible.</p>
+      </div>
+      <div class="cards reveal">
+        <a class="card" href="how-it-works.html#guests"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 11h16M6 11a6 6 0 0 1 12 0M12 5V3M5 15h14l-1 4H6z"/></svg></div><h3>Guests</h3><p>Tell us what you're hungry for. We look close by, and tell you what we could confirm about each seller.</p><span class="more">For guests &rarr;</span></a>
+        <a class="card" href="how-it-works.html#producers"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21V9M12 9c0-3 2-5 6-5 0 3-2 5-6 5zM12 13c0-3-2-5-6-5 0 3 2 5 6 5zM5 21h14"/></svg></div><h3>Producers</h3><p>Farmers, ranchers, fishers and makers: reach buyers, and get a clear path to being ready to sell.</p><span class="more">For producers &rarr;</span></a>
+        <a class="card" href="business.html"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/></svg></div><h3>Restaurants and caterers</h3><p>Suppliers, customers and support for the businesses that feed people.</p><span class="more">For business &rarr;</span></a>
+        <a class="card" href="business.html#institutions"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div><h3>Institutions and government</h3><p>Schools, hospitals, agencies and nonprofits: sourcing support with the paperwork in order.</p><span class="more">For institutions &rarr;</span></a>
+        <a class="card" href="business.html"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></div><h3>Retailers and distributors</h3><p>Grocers, markets, wholesalers and logistics: supply and commercial relationships.</p><span class="more">For business &rarr;</span></a>
+        <a class="card" href="how-it-works.html#supporters"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div><h3>Supporters</h3><p>Services, equipment and partners that keep the food world running.</p><span class="more">For supporters &rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark on-dark" aria-labelledby="trust-title">
+    <div class="wrap two-col">
+      <div class="reveal">
+        <p class="eyebrow">Our standard</p>
+        <h2 id="trust-title">We check before we connect.</h2>
+        <p class="lead" style="margin-top:18px">Trust is the product. Before SmartPalate puts a seller in front of you, we read the official public record the way a careful buyer would, write down the source and the date, and keep looking until we have an answer. If we can't confirm something, we tell you plainly.</p>
+        <div class="ctas" style="margin-top:28px"><a class="btn btn-gold" href="standards.html">Read our standard <span class="arrow">&rarr;</span></a></div>
+      </div>
+      <div class="record reveal" aria-label="Sample seller verification record">
+        <header><b>Seller verification record</b><span class="stamp">SAMPLE</span></header>
+        <table>
+          <tr><td>Seller</td><td>Example Seafood Market, Lafayette Parish, LA</td></tr>
+          <tr><td>Business on file</td><td><span class="ok">&#10003; Active</span> &middot; Secretary of State record</td></tr>
+          <tr><td>Retail food permit</td><td><span class="ok">&#10003; Active</span> &middot; state health department</td></tr>
+          <tr><td>Latest inspection</td><td><span class="ok">&#10003; Passed</span> &middot; date and source recorded</td></tr>
+          <tr><td>Seafood dealer license</td><td><span class="hold">HOLD</span> &middot; requested from the agency</td></tr>
+          <tr><td>Price</td><td>Confirmed by the seller, never assumed</td></tr>
+        </table>
+        <footer>Every line carries its official source and the date it was checked. HOLD means not yet confirmed; we keep working it.</footer>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight white" aria-labelledby="src-title">
+    <div class="wrap">
+      <div class="split-head">
+        <div><p class="eyebrow">Where our checks come from</p><h2 id="src-title" style="font-size:clamp(26px,3vw,36px)">The official record, not opinions.</h2></div>
+        <p>We read public sources directly. Listing a source here describes where we look; it does not mean any agency endorses SmartPalate.</p>
+      </div>
+      <div class="sources reveal">
+        <div><b>State and local health departments</b><span>Food permits and inspection results</span></div>
+        <div><b>USDA FSIS</b><span>Federally inspected meat and poultry establishments</span></div>
+        <div><b>FDA and NOAA</b><span>Food safety rules and seafood programs</span></div>
+        <div><b>Secretaries of State</b><span>Business registration and standing</span></div>
+        <div><b>State agriculture departments</b><span>Producer, dealer and processor licenses</span></div>
+        <div><b>FDA Food Code</b><span>The model rules state and local inspectors use</span></div>
+        <div><b>Public-records laws</b><span>State by state, plus federal FOIA</span></div>
+        <div><b>Official market data</b><span>USDA market reports for fair, current prices</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="nation on-dark" aria-labelledby="nation-title">
+    <div class="wrap">
+      <p class="eyebrow">Rooted in Louisiana, built for the nation</p>
+      <h2 id="nation-title">Every fragment of the food world, connected.</h2>
+      <p class="lead">Food moves through farms, docks, kitchens, trucks and tables in every state. SmartPalate is built to connect all of it, one trusted connection at a time.</p>
+    </div>
+    <span class="credit">Earth at night: NASA Black Marble</span>
+  </section>
+
+  <section class="light" aria-labelledby="founder-title">
+    <div class="wrap two-col">
+      <div class="reveal">
+        <p class="eyebrow">Built by a logistician</p>
+        <h2 id="founder-title">25 years of getting the right supplies to the right people.</h2>
+        <p class="lead" style="margin-top:18px">SmartPalate was founded by Ralph C. Parker Jr.: U.S. Air Force active duty, Air National Guard, and a Department of the Army GS-14 Transportation Division Chief. The food industry is the largest supply chain most people touch every day. It deserves that same discipline.</p>
+        <div class="ctas" style="margin-top:26px"><a class="btn btn-navy" href="company.html#leadership">Meet our leadership <span class="arrow">&rarr;</span></a></div>
+      </div>
+      <div class="pledge reveal">
+        <blockquote>SmartPalate Is Integrity-Connecting Trust-Even When No One's Looking!</blockquote>
+        <cite>Our mission</cite>
+      </div>
+    </div>
+  </section>
+
+  <section class="inquiry" aria-labelledby="biz-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" style="color:#f6c56f">Commercial and institutional inquiries</p>
+        <h2 id="biz-title">Bring SmartPalate to your business.</h2>
+        <p>Sourcing, customers, suppliers or institutional procurement. Every inquiry is answered by our team.</p>
+      </div>
+      <div><a class="btn" href="business.html#contact">Start an inquiry <span class="arrow">&rarr;</span></a></div>
+    </div>
+  </section>
+
+  <section class="closing on-dark" aria-labelledby="close-title">
+    <div class="wrap">
+      <h2 id="close-title" class="sr">What'cha got a taste for!</h2>
+      <img class="tag" src="assets/tagline.png" alt="" width="787" height="158">
+      <p>Everyone has a taste for something, even if it's just trust.</p>
+      <a class="btn btn-gold" href="https://app.smartpalate.co/?ref=site">Enter Maître d' <span class="arrow">&rarr;</span></a>
+    </div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="news">
+      <div>
+        <h4>The SmartPalate newsletter</h4>
+        <p>News from Maître d': new producers, food in season and where SmartPalate is headed. One email a month at most. Unsubscribe anytime.</p>
+      </div>
+      <form id="news" novalidate method="post" action="mailto:info@smartpalate.co?subject=Newsletter%20signup" enctype="text/plain">
+        <label class="sr" for="news-email">Email address</label>
+        <input id="news-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <button class="btn btn-gold" type="submit">Sign up</button>
+        <p class="news-note" id="news-note" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/logo.png" alt="" style="width:36px;height:36px;border-radius:50%;background:#fff;padding:2px"><span class="wordmark" style="font-size:24px"><span class="s">Smart</span><span class="p">Palate</span></span></a>
+        <p style="margin:16px 0 0;max-width:340px">A food connectivity company. We connect guests, producers, businesses and institutions across the food industry, and we check before we connect.</p>
+      </div>
+      <div><h4>Company</h4><ul>
+        <li><a href="company.html">About SmartPalate</a></li>
+        <li><a href="company.html#leadership">Leadership</a></li>
+        <li><a href="standards.html">Our standard</a></li>
+        <li><a href="investors.html">Investors</a></li>
+      </ul></div>
+      <div><h4>Work with us</h4><ul>
+        <li><a href="how-it-works.html#guests">Guests</a></li>
+        <li><a href="how-it-works.html#producers">Producers</a></li>
+        <li><a href="business.html">Businesses and institutions</a></li>
+        <li><a href="business.html#international">International inquiries</a></li>
+      </ul></div>
+      <div><h4>Get in touch</h4><ul>
+        <li><a href="https://app.smartpalate.co/?ref=site">Enter Maître d'</a></li>
+        <li><a href="mailto:info@smartpalate.co">info@smartpalate.co</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61592548000159">Facebook</a> &middot; <a href="https://www.instagram.com/smartpalatellc/">Instagram</a></li>
+        <li><a href="https://app.smartpalate.co/legal/privacy">Privacy</a> &middot; <a href="https://app.smartpalate.co/legal/terms">Terms</a> &middot; <a href="standards.html#accessibility">Accessibility</a></li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <span>&copy; <span id="yr">2026</span> SmartPalate, LLC, a Louisiana limited liability company &middot; Veteran owned</span>
+      <span>SmartPalate&trade;, Maître d'&trade;, "What'cha got a taste for!" and related names and logos are trademarks of SmartPalate, LLC.</span>
+    </div>
   </div>
-
-  <main>
-    <section id="about">
-      <div class="wrap about">
-        <div>
-          <p class="kicker">About Us</p>
-          <h2>Veteran Owned.</h2>
-          <p class="intro"><i>Smart</i>Palate is a family business started by a veteran who spent his career in logistics, the work of getting the right supplies to the right people at the right time, and built it after he retired.</p>
-        </div>
-        <div class="card">
-          <p>Good food is out there: growers, fishermen, grocers and kitchens, scattered all over. What's missing is the connection. <i>Smart</i>Palate is built to make that connection, <span class="stamp-line">starting with <img class="inline-slogan" src="assets/tagline-stamp.png" alt="what'cha got a taste for!" width="835" height="206"></span></p>
-          <p>We don&rsquo;t run a store or stock warehouses. The producers stay the sellers; we&rsquo;re the matchmaker who checks them out and, when ordering opens, will connect the order and the delivery. Tell Ma&icirc;tre d&rsquo; what you&rsquo;re craving, wherever you are, and he&rsquo;ll look for the right people to connect.</p>
-          <p class="sign">— The <i>Smart</i>Palate family</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="serve">
-      <div class="wrap">
-        <h2>Who We Serve</h2>
-        <div class="serve">
-          <div class="card"><h3>Guests and Consumers</h3><p>Discover food and explore new culinary experiences.</p></div>
-          <div class="card"><h3>Independent Producers</h3><p>Connect with potential buyers, business resources and new opportunities.</p></div>
-          <div class="card"><h3>Restaurants and Food Businesses</h3><p>Discover suppliers, potential customers and industry support.</p></div>
-          <div class="card"><h3>Organizations and Institutions</h3><p>Explore food sourcing, procurement opportunities and supporting services.</p></div>
-          <div class="card"><h3>Distributors and Retailers</h3><p>Discover supply opportunities and establish new commercial relationships.</p></div>
-          <div class="card"><h3>Industry Supporters</h3><p>Connect with businesses that need transportation, equipment, technology, professional services and other essential resources.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="business">
-      <span id="partners" aria-hidden="true"></span>
-      <div class="wrap partners">
-        <div>
-          <p class="kicker">Business Inquiries</p>
-          <h2>Let producers, produce!<sup class="tm">&trade;</sup></h2>
-          <p class="intro"><i>Smart</i>Palate welcomes inquiries from businesses, producers, organizations and service providers interested in commercial connectivity across the food industry.</p>
-          <a class="btn producer-btn" href="https://app.smartpalate.co/?lane=producer&ref=site">Start a business inquiry</a>
-        </div>
-        <div class="card">
-          <p>Contact <i>Smart</i>Palate to discuss your organization&rsquo;s needs.</p>
-          <a class="btn outline" href="mailto:info@smartpalate.co?subject=Business%20inquiry">Email us</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="commitment">
-      <div class="wrap">
-        <h2>Our Commitment</h2>
-        <p class="intro">Integrity is the foundation of our business. We believe meaningful connections begin with accountability, respect and trust.</p>
-        <p class="closer"><em><i>Smart</i>Palate Is Integrity-Connecting Trust-Even When No One&rsquo;s Looking!</em></p>
-      </div>
-    </section>
-
-    <section class="who" id="contact">
-      <div class="wrap">
-        <p class="kicker">Meet Ma&icirc;tre&nbsp;d&rsquo;</p>
-        <h2>How can I be of food service?</h2>
-        <a class="btn slogan-btn" href="https://app.smartpalate.co/?lane=customer&ref=site" aria-label="What'cha got a taste for! Enter Maître d'"><img src="assets/tagline-button.png" alt="" width="787" height="158"></a>
-        <p><a class="btn" href="https://app.smartpalate.co/?lane=customer&ref=site">Enter Ma&icirc;tre&nbsp;d&rsquo;</a></p>
-        <p class="intro center">We are currently building demand and developing our services. Ordering is not open yet.</p>
-        <p class="reach">Know someone who&rsquo;d want this?</p>
-        <button class="btn outline play tellem" type="button" data-share>Share SmartPalate</button>
-        <p class="copied" aria-live="polite"></p>
-        <p class="reach">Questions? Email <a href="mailto:info@smartpalate.co">info@smartpalate.co</a></p>
-        <p class="reach">Follow us on <a href="https://www.facebook.com/profile.php?id=61592548000159" target="_blank" rel="noopener">Facebook</a> and Instagram: <a href="https://www.instagram.com/smartpalatellc/" target="_blank" rel="noopener">@smartpalatellc</a></p>
-      </div>
-    </section>
-  </main>
-
-  <div class="sky">
-    <footer class="wrap">
-      <div class="row">
-        <span><i>Smart</i>Palate &middot; Veteran Owned &middot; © 2026 <i>Smart</i>Palate, LLC</span>
-        <nav aria-label="Footer">
-          <a href="#about">About Us</a>
-          <a href="#business">Business Inquiries</a>
-          <a href="#contact">Contact</a>
-          <a href="https://app.smartpalate.co/legal/privacy">Privacy Policy</a>
-          <a href="https://app.smartpalate.co/legal/terms">Terms of Use</a>
-          <a href="https://www.facebook.com/profile.php?id=61592548000159" target="_blank" rel="noopener">Facebook</a>
-          <a href="https://www.instagram.com/smartpalatellc/" target="_blank" rel="noopener">Instagram</a>
-          <a href="mailto:info@smartpalate.co">info@smartpalate.co</a>
-        </nav>
-      </div>
-      <p class="tm-note"><i>Smart</i>Palate&trade; and its related names, slogans and logos are trademarks of <i>Smart</i>Palate, LLC.</p>
-      <p class="credit">Earth imagery: NASA</p>
-    </footer>
-  </div>
-  <script>
-  // "Play it forward": the phone's share sheet, or copy the link where there isn't one.
-  // Counting (Mr. Parker, Nov 15): each tap is counted anonymously, and the shared link carries
-  // ?ref=playitforward, which this page passes on to the app so a request that comes back
-  // through it is counted too. Nothing about who shared, or with whom, is recorded.
-  (function () {
-    var REF = "playitforward";
-    var url = "https://smartpalate.co/?ref=" + REF;
-    var text = "SmartPalate™ is coming. Tell Maître d' what you want, or what you've got:";
-    var tapUrl = "https://api.smartpalate.co/api/v1/share-taps?surface=website";
-
-    // Pass an arriving ?ref= on to every link into the app (it replaces the default ref=site).
-    var ref = new URLSearchParams(location.search).get("ref");
-    if (ref && /^[A-Za-z0-9_-]{1,64}$/.test(ref)) {
-      document.querySelectorAll('a[href^="https://app.smartpalate.co/?"]').forEach(function (a) {
-        var u = new URL(a.href);
-        u.searchParams.set("ref", ref);
-        a.href = u.toString();
-      });
-    }
-
-    document.querySelectorAll("[data-share]").forEach(function (btn) {
-      var note = btn.nextElementSibling;
-      btn.addEventListener("click", function () {
-        try { if (!(navigator.sendBeacon && navigator.sendBeacon(tapUrl))) { fetch(tapUrl, { method: "POST", mode: "no-cors", keepalive: true }).catch(function () {}); } } catch (e) {}
-        if (navigator.share) {
-          navigator.share({ title: "SmartPalate", text: text, url: url }).catch(function () {});
-          return;
-        }
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(text + " " + url).then(function () {
-            if (note) { note.textContent = "Link copied. Paste it anywhere."; setTimeout(function () { note.textContent = ""; }, 2500); }
-          }).catch(function () {});
-        }
-      });
-    });
-  })();
-  </script>
-  <script>
-  // Outer space behind the Earth: a deep starfield that twinkles, with faint nebula glow.
-  (function () {
-    var cv = document.getElementById("stars");
-    if (!cv || !cv.getContext) return;
-    var ctx = cv.getContext("2d"), stars = [], W, H, dpr;
-    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var seed = 3; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-    for (var i = 0; i < 900; i++) {
-      var big = rnd() < 0.06;
-      stars.push({ x: rnd(), y: rnd(), r: big ? 1.1 + rnd() * 0.9 : 0.35 + rnd() * 0.6,
-                   a: big ? 0.8 : 0.25 + rnd() * 0.5, tw: rnd() * 6.3, sp: 0.6 + rnd() * 2.2,
-                   tint: rnd() < 0.15 ? "255,226,180" : rnd() < 0.3 ? "190,210,255" : "255,255,255" });
-    }
-    function fit() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = cv.clientWidth * dpr; H = cv.clientHeight * dpr; cv.width = W; cv.height = H;
-    }
-    function nebula(x, y, r, rgb, a) {
-      var g = ctx.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, "rgba(" + rgb + "," + a + ")"); g.addColorStop(1, "rgba(" + rgb + ",0)");
-      ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
-    }
-    function draw(now) {
-      var t = (now || 0) / 1000;
-      ctx.clearRect(0, 0, W, H);
-      // a faint band of the Milky Way and two distant nebulae
-      ctx.save(); ctx.translate(W * 0.5, H * 0.25); ctx.rotate(-0.35); ctx.scale(1, 0.22);
-      nebula(0, 0, W * 0.6, "120,140,220", 0.10); ctx.restore();
-      nebula(W * 0.12, H * 0.18, W * 0.22, "91,155,230", 0.16);
-      nebula(W * 0.88, H * 0.12, W * 0.2, "140,90,200", 0.12);
-      nebula(W * 0.80, H * 0.30, W * 0.12, "246,169,50", 0.05);
-      stars.forEach(function (s) {
-        var a = still ? s.a : s.a * (0.65 + 0.35 * Math.sin(t * s.sp + s.tw));
-        ctx.fillStyle = "rgba(" + s.tint + "," + a + ")";
-        ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r * dpr, 0, 7); ctx.fill();
-        if (s.r > 1.1) {                                       // a soft glint on the bright ones
-          ctx.fillStyle = "rgba(" + s.tint + "," + (a * 0.15) + ")";
-          ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r * dpr * 3.2, 0, 7); ctx.fill();
-        }
-      });
-    }
-    fit(); draw(0);
-    window.addEventListener("resize", function () { fit(); draw(performance.now()); });
-    if (!still) { var last = 0; (function loop(now) { if (now - last > 80) { draw(now); last = now; } requestAnimationFrame(loop); })(0); }
-  })();
-  </script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-  <script>
-  // The real Earth (NASA Blue Marble by day, Black Marble city lights by night) rolls
-  // away under the Maitre d'. States light up one by one (Louisiana first) and gold
-  // a request reaches a nearby producer, one story at a time.
-  (function () {
-    var cv = document.getElementById("web");
-    if (!cv || !window.THREE || !window.d3 || !window.topojson) return;
-    var renderer;
-    try { renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true }); } catch (e) { return; }
-    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var DEG = Math.PI / 180;
-
-    // Point on the unit sphere, matching three.js sphere texture layout.
-    function vec(lon, lat, r) {
-      var p = (lon + 180) * DEG, th = (90 - lat) * DEG;
-      return new THREE.Vector3(-Math.cos(p) * Math.sin(th), Math.cos(th), Math.sin(p) * Math.sin(th)).multiplyScalar(r || 1);
-    }
-
-    var scene = new THREE.Scene();
-    var cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -10, 10);
-    var outer = new THREE.Group(), inner = new THREE.Group();
-    outer.add(inner); scene.add(outer);
-
-    // Lit-state overlay, painted on a canvas covering the U.S. (lon -170..-60, lat 18..72).
-    var BOX = { w: 110, h: 54, lon0: -170, lat1: 72 }, PX = 16;
-    var ov = document.createElement("canvas"); ov.width = BOX.w * PX; ov.height = BOX.h * PX;
-    var octx = ov.getContext("2d");
-    var otex = new THREE.CanvasTexture(ov);
-
-    var sunDir = new THREE.Vector3(-0.75, 0.12, 0.42).normalize();
-    var load = function (src) { return new Promise(function (ok, no) { new THREE.TextureLoader().load(src, ok, undefined, no); }); };
-    var CDN = "https://cdn.jsdelivr.net/npm/";
-    Promise.all([
-      load("assets/earth-day.jpg"), load("assets/earth-night.jpg"),
-      fetch(CDN + "us-atlas@3.0.1/states-10m.json").then(function (r) { return r.json(); })
-    ]).then(function (res) { run(res[0], res[1], res[2]); }).catch(function () {});
-
-    function run(dayTex, nightTex, us) {
-      [dayTex, nightTex].forEach(function (t) { t.anisotropy = renderer.capabilities.getMaxAnisotropy(); });
-
-      var earth = new THREE.Mesh(new THREE.SphereGeometry(1, 160, 120), new THREE.ShaderMaterial({
-        uniforms: { day: { value: dayTex }, night: { value: nightTex }, over: { value: otex }, sun: { value: sunDir } },
-        vertexShader: [
-          "varying vec2 vUv; varying vec3 vN;",
-          "void main(){ vUv = uv; vN = normalize(normalMatrix * normal);",
-          "gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }"].join("\n"),
-        fragmentShader: [
-          "uniform sampler2D day; uniform sampler2D night; uniform sampler2D over; uniform vec3 sun;",
-          "varying vec2 vUv; varying vec3 vN;",
-          "void main(){",
-          "  float d = dot(vN, sun);",
-          "  float k = smoothstep(-0.12, 0.22, d);",
-          "  vec3 dayc = texture2D(day, vUv).rgb * (0.30 + 1.05 * max(d, 0.0));",
-          "  vec3 nightc = texture2D(night, vUv).rgb * 1.6;",
-          "  vec3 c = mix(nightc, dayc, k);",
-          // the lit-states overlay (U.S. box only)
-          "  float lon = vUv.x * 360.0 - 180.0, lat = vUv.y * 180.0 - 90.0;",
-          "  vec2 ou = vec2((lon + 170.0) / 110.0, (lat - 18.0) / 54.0);",
-          "  if (ou.x > 0.0 && ou.x < 1.0 && ou.y > 0.0 && ou.y < 1.0) {",
-          "    vec4 o = texture2D(over, ou);",
-          "    c = c * (1.0 - 0.45 * o.a) + o.rgb * o.a; }",
-          // sunlight glint on the ocean and a blue haze toward the horizon
-          "  float rim = pow(1.0 - clamp(vN.z, 0.0, 1.0), 2.5);",
-          "  c = mix(c, vec3(0.42, 0.66, 1.0), rim * 0.55);",
-          "  gl_FragColor = vec4(c, 1.0); }"].join("\n")
-      }));
-      inner.add(earth);
-
-      // Atmosphere halo just above the surface.
-      var halo = new THREE.Mesh(new THREE.SphereGeometry(1.045, 96, 64), new THREE.ShaderMaterial({
-        side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-        vertexShader: "varying vec3 vN; void main(){ vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
-        fragmentShader: "varying vec3 vN; void main(){ float i = pow(clamp(0.62 + vN.z, 0.0, 1.0), 3.0); gl_FragColor = vec4(0.36, 0.62, 1.0, 1.0) * i * 1.4; }"
-      }));
-      // (no separate atmosphere layer around the Earth)
-
-      // Thin glowing routes arc out from a hub in Louisiana to cities across the U.S.
-      // and its territories, shading from logo gold at the hub to logo blue or green.
-      var borders = topojson.mesh(us, us.objects.states, function (a, b) { return a !== b; });
-      var oproj = d3.geoEquirectangular().scale(PX / DEG).translate([-BOX.lon0 * PX, BOX.lat1 * PX]);
-      var opath = d3.geoPath(oproj, octx);
-      octx.strokeStyle = "rgba(225,235,255,0.45)"; octx.lineWidth = 1.6;   // state lines, clearly visible
-      octx.beginPath(); opath(borders); octx.stroke(); otex.needsUpdate = true;
-      octx.strokeStyle = "rgba(225,235,255,0.30)"; octx.lineWidth = 1.2;   // the U.S. outline
-      octx.beginPath(); opath(topojson.mesh(us, us.objects.states, function (a, b) { return a === b; })); octx.stroke(); otex.needsUpdate = true;
-
-      var C = {
-        sea: [-122.33, 47.61], spk: [-117.43, 47.66], pdx: [-122.68, 45.52], sac: [-121.49, 38.58],
-        sfo: [-122.42, 37.77], fre: [-119.79, 36.74], lax: [-118.24, 34.05], san: [-117.16, 32.72],
-        rno: [-119.81, 39.53], las: [-115.14, 36.17], phx: [-112.07, 33.45], tus: [-110.97, 32.22],
-        slc: [-111.89, 40.76], boi: [-116.2, 43.62], hln: [-112.04, 46.59], bil: [-108.5, 45.78],
-        cys: [-104.82, 41.14], den: [-104.99, 39.74], abq: [-106.65, 35.08], elp: [-106.44, 31.76],
-        rap: [-103.23, 44.08], bis: [-100.78, 46.81], far: [-96.79, 46.88], msp: [-93.27, 44.98],
-        oma: [-95.94, 41.26], dsm: [-93.61, 41.59], mci: [-94.58, 39.1], ict: [-97.34, 37.69],
-        okc: [-97.52, 35.47], tul: [-95.99, 36.15], dfw: [-96.8, 32.78], aus: [-97.74, 30.27],
-        sat: [-98.49, 29.42], hou: [-95.37, 29.76], shv: [-93.75, 32.52], lft: [-92.02, 30.22],
-        msy: [-90.07, 29.95], jan: [-90.18, 32.3], lit: [-92.29, 34.75], mem: [-90.05, 35.15],
-        stl: [-90.2, 38.63], chi: [-87.63, 41.88], mke: [-87.91, 43.04], ind: [-86.16, 39.77],
-        sdf: [-85.76, 38.25], bna: [-86.78, 36.16], bhm: [-86.8, 33.52], atl: [-84.39, 33.75],
-        dtw: [-83.05, 42.33], cmh: [-82.99, 39.96], cle: [-81.69, 41.5], pit: [-79.99, 40.44],
-        buf: [-78.88, 42.89], alb: [-73.76, 42.65], bos: [-71.06, 42.36], pwm: [-70.26, 43.66],
-        nyc: [-74.0, 40.71], phl: [-75.17, 39.95], dca: [-77.04, 38.91], ric: [-77.44, 37.54],
-        rdu: [-78.64, 35.78], clt: [-80.84, 35.23], sav: [-81.1, 32.08], jax: [-81.66, 30.33],
-        orl: [-81.38, 28.54], tpa: [-82.46, 27.95], mia: [-80.19, 25.76],
-        btr: [-91.15, 30.45], sjc: [-121.89, 37.34], bfl: [-119.02, 35.37], ral: [-117.4, 33.95],
-        eug: [-123.09, 44.05], tac: [-122.44, 47.25], sbr: [-120.69, 35.28], fwt: [-97.33, 32.76],
-        crp: [-97.4, 27.8], lbb: [-101.86, 33.58], ama: [-101.83, 35.22], mid: [-102.08, 31.99],
-        lrd: [-99.51, 27.53], sfe: [-105.94, 35.69], cos: [-104.82, 38.83], fsd: [-96.73, 43.55],
-        lnk: [-96.7, 40.81], sgf: [-93.29, 37.21], top: [-95.68, 39.05], msn: [-89.4, 43.07],
-        grr: [-85.67, 42.96], fwa: [-85.14, 41.08], tol: [-83.56, 41.65], cvg: [-84.51, 39.1],
-        lex: [-84.5, 38.04], tys: [-83.92, 35.96], cha: [-85.31, 35.05], hsv: [-86.59, 34.73],
-        mgm: [-86.3, 32.38], mob: [-88.04, 30.69], pns: [-87.22, 30.42], tlh: [-84.28, 30.44],
-        gsp: [-82.39, 34.85], cae: [-81.03, 34.0], chs: [-79.93, 32.78], gso: [-79.79, 36.07],
-        orf: [-76.29, 36.85], bal: [-76.61, 39.29], ilg: [-75.55, 39.74], ewr: [-74.17, 40.74],
-        hfd: [-72.68, 41.76], pvd: [-71.41, 41.82], mht: [-71.46, 42.99], btv: [-73.21, 44.48],
-        syr: [-76.15, 43.05], roc: [-77.61, 43.16], crw: [-81.63, 38.35], jxn: [-84.4, 42.25],
-        dsm2: [-90.58, 41.52], peo: [-89.59, 40.69], spi: [-89.65, 39.78], evv: [-87.57, 37.97],
-        jef: [-92.17, 38.58], sav2: [-83.63, 32.84], gnv: [-82.32, 29.65], ftm: [-81.87, 26.64],
-        dov: [-75.52, 39.16], fkt: [-84.87, 38.2], aug: [-69.78, 44.31], ann: [-76.49, 38.98],
-        lan: [-84.56, 42.73], stp: [-93.09, 44.95], cct: [-119.77, 39.16], con: [-71.54, 43.21],
-        ttn: [-74.76, 40.22], sle: [-123.04, 44.94], har: [-76.88, 40.27], pir: [-100.35, 44.37],
-        mpl: [-72.58, 44.26], oly: [-122.9, 47.04], jnu: [-134.42, 58.3],
-        anc: [-149.9, 61.22], hnl: [-157.86, 21.31], sju: [-66.1, 18.47], stt: [-64.93, 18.34],
-        gum: [144.79, 13.44], spn: [145.75, 15.18], ppg: [-170.7, -14.28]
-      };
-      // For now the grid shows the 50 state capitals only (the other cities stay listed for later).
-      var CAPITALS = ["mgm", "jnu", "phx", "lit", "sac", "den", "hfd", "dov", "tlh", "atl", "hnl", "boi",
-        "spi", "ind", "dsm", "top", "fkt", "btr", "aug", "ann", "bos", "lan", "stp", "jan", "jef", "hln",
-        "lnk", "cct", "con", "ttn", "sfe", "alb", "rdu", "bis", "cmh", "okc", "sle", "har", "pvd", "cae",
-        "pir", "bna", "aus", "slc", "mpl", "ric", "oly", "crw", "msn", "cys"];
-      C = CAPITALS.reduce(function (o, k) { o[k] = C[k]; return o; }, {});
-      var HUB = [-91.15, 30.45];                                         // Baton Rouge, home
-      // A grid: each mainland city links to its nearest neighbors. Alaska, Hawaii and the
-      // islands link in from the nearest coast.
-      var FAR = { jnu: "oly", hnl: "sac" };
-      var keys = Object.keys(C).filter(function (k) { return !FAR[k]; });
-      var pairs = [], seen = {};
-      keys.forEach(function (a) {
-        keys.map(function (b) { return [d3.geoDistance(C[a], C[b]), b]; })
-          .sort(function (x, y) { return x[0] - y[0]; }).slice(1, 4)
-          .forEach(function (db) {
-            var id = [a, db[1]].sort().join("-");
-            if (!seen[id]) { seen[id] = 1; pairs.push([a, db[1]]); }
-          });
-      });
-      // Make sure the grid is one network: join any separate group to the main grid
-      // through its closest pair of capitals.
-      (function () {
-        var group = {}; keys.forEach(function (k) { group[k] = k; });
-        function root(k) { while (group[k] !== k) k = group[k] = group[group[k]]; return k; }
-        pairs.forEach(function (p) { group[root(p[0])] = root(p[1]); });
-        for (;;) {
-          var main = root("btr"), best = null;
-          keys.forEach(function (a) {
-            if (root(a) === main) return;
-            keys.forEach(function (b) {
-              if (root(b) !== main) return;
-              var d = d3.geoDistance(C[a], C[b]);
-              if (!best || d < best[0]) best = [d, b, a];
-            });
-          });
-          if (!best) break;
-          pairs.push([best[1], best[2]]); group[root(best[2])] = main;
-        }
-      })();
-      // tie New England clearly into the national grid (Maine included)
-      [["aug", "alb"], ["alb", "har"], ["alb", "ttn"], ["pvd", "ttn"], ["hfd", "har"]].forEach(function (p) { pairs.push(p); });
-      Object.keys(FAR).forEach(function (k) { pairs.push([FAR[k], k]); });
-
-      var GOLD = new THREE.Color(0xf6a932), BLUE = new THREE.Color(0x5b9be6), GREEN = new THREE.Color(0x8fbf4f), WHITE = new THREE.Color(0xfff6e0);
-      var rnd = d3.randomLcg(5), SEG = 32, links = [];
-      // color by distance from home: gold near Louisiana, through green, to blue far away
-      function tint(ll) {
-        var d = d3.geoDistance(ll, HUB) / DEG;
-        return d < 9 ? GOLD.clone().lerp(GREEN, d / 9) : GREEN.clone().lerp(BLUE, Math.min(1, (d - 9) / 12));
-      }
-
-      // small crisp points of light
-      var gc = document.createElement("canvas"); gc.width = gc.height = 32;
-      var gx = gc.getContext("2d"), gg = gx.createRadialGradient(16, 16, 0, 16, 16, 16);
-      gg.addColorStop(0, "rgba(255,255,255,1)"); gg.addColorStop(0.35, "rgba(255,255,255,0.55)"); gg.addColorStop(1, "rgba(255,255,255,0)");
-      gx.fillStyle = gg; gx.fillRect(0, 0, 32, 32);
-      var dotTex = new THREE.CanvasTexture(gc);
-      function dot(ll, size, color) {
-        var s = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTex, color: color, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }));
-        s.scale.set(size, size, 1); s.position.copy(vec(ll[0], ll[1], 1.002)); inner.add(s); return s;
-      }
-      var hub = dot(HUB, 0.022, GOLD), hubMid = dot(HUB, 0.022, GOLD), hubCore = dot(HUB, 0.01, WHITE);
-      var cityDots = {};
-      Object.keys(C).forEach(function (k) { cityDots[k] = dot(C[k], 0.011, tint(C[k]).clone().lerp(WHITE, 0.3)); cityDots[k].material.opacity = 0.4; cityDots[k].visible = false; });
-
-      pairs.forEach(function (p, i) {
-        var A = C[p[0]], B = C[p[1]], far = !!FAR[p[1]];
-        var ip = d3.geoInterpolate(A, B), dist = d3.geoDistance(A, B);
-        var pos = new Float32Array((SEG + 1) * 3), col = new Float32Array((SEG + 1) * 3);
-        var cA = tint(A), cB = tint(B);
-        for (var s = 0; s <= SEG; s++) {
-          var u = s / SEG, ll = ip(u), v = vec(ll[0], ll[1], 1.0015 + Math.sin(Math.PI * u) * dist * (far ? 0.12 : 0.04));
-          pos.set([v.x, v.y, v.z], s * 3);
-          var c = cA.clone().lerp(cB, u); col.set([c.r, c.g, c.b], s * 3);
-        }
-        var geo = new THREE.BufferGeometry();
-        geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-        geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
-        var line = new THREE.Line(geo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false }));
-        line.visible = false; inner.add(line);
-        var pulse = dot(A, 0.009, WHITE); pulse.material.opacity = 0.45;
-        // links switch on across the whole country in quick, scattered order
-        var at = far ? 4.2 + rnd() * 1.2 : 0.6 + rnd() * 3.4;
-        links.push({ line: line, geo: geo, tip: cityDots[p[1]], from: cityDots[p[0]], pulse: pulse, pos: pos,
-                     at: at, sp: (0.5 + rnd() * 0.6) * (rnd() < 0.5 ? 1 : -1), ph: rnd() });
-      });
-
-      var W, H, R, cy;
-      function fit() {
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        W = cv.clientWidth; H = cv.clientHeight;
-        renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
-        cam.left = -W / 2; cam.right = W / 2; cam.top = H / 2; cam.bottom = -H / 2;
-        cam.near = -10 * W; cam.far = 10 * W; cam.updateProjectionMatrix();
-        // Put the horizon across the Maitre d's chest.
-        var fig = document.querySelector(".hero .figure"), cr = cv.getBoundingClientRect(), fr = fig.getBoundingClientRect();
-        var horizon = fr.top + fr.height * 0.97 - cr.top;   // just under the open sky (was his chest, 0.42)
-        R = Math.max(W, H);
-        outer.scale.setScalar(R);
-        outer.position.set(0, H / 2 - horizon - R, 0);
-      }
-      window.addEventListener("resize", fit);
-      fit();
-
-      var LOOP = 30, t0 = performance.now(), lastPaint = -1;
-      function frame(now) {
-        var t = still ? 24 : ((now - t0) / 1000) % LOOP;
-        // Roll backwards: the view slides south, so the land travels up toward the horizon.
-        var lat = -4 - t * 1.0, lon = -97;          // roll straight back, centered on the U.S.
-        inner.rotation.y = Math.PI / 2 - (lon + 180) * DEG;
-        outer.rotation.x = lat * DEG;
-        cv.style.opacity = still ? 1 : Math.min(1, t / 1.5, (LOOP - t) / 1.5);
-
-        var pulseT = t;
-        hub.material.opacity = 0.75 + 0.25 * Math.sin(t * 3);
-        links.forEach(function (L) {
-          var k = Math.max(0, Math.min(1, (t - L.at) / 0.55));
-          L.line.visible = k > 0;
-          L.geo.setDrawRange(0, Math.max(2, Math.round(SEG * k) + 1));
-          L.tip.visible = k === 1;
-          L.pulse.visible = k === 1 && !still;
-          if (L.pulse.visible) {
-            var s = Math.round(((pulseT * L.sp + L.ph) % 1) * SEG) * 3;
-            L.pulse.position.set(L.pos[s], L.pos[s + 1], L.pos[s + 2]);
-          }
-        });
-        renderer.render(scene, cam);
-        if (!still) requestAnimationFrame(frame);
-      }
-      requestAnimationFrame(frame);
-    }
-  })();
-  </script>
+</footer>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
