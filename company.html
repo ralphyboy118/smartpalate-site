@@ -171,7 +171,7 @@
         <h4>The SmartPalate newsletter</h4>
         <p>News from Maître d': new producers, food in season and where SmartPalate is headed. One email a month at most. Unsubscribe anytime.</p>
       </div>
-      <form id="news" novalidate>
+      <form id="news" novalidate method="post" action="mailto:info@smartpalate.co?subject=Newsletter%20signup" enctype="text/plain">
         <label class="sr" for="news-email">Email address</label>
         <input id="news-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
         <button class="btn btn-gold" type="submit">Sign up</button>
