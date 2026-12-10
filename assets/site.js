@@ -119,3 +119,30 @@ document.documentElement.classList.add('js');
 
   var y = document.getElementById('yr'); if (y) y.textContent = new Date().getFullYear();
 })();
+
+// Cookie-free visitor count (Mr. Parker, Dec 10, 2026: "we need to track visitors").
+// No cookies, no IP stored; skipped when the browser asks not to be tracked. Never breaks the page.
+(function () {
+  try {
+    if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+    var URL_ = 'https://api.smartpalate.co/api/v1/site/visit';
+    var params = new URLSearchParams(location.search);
+    var src = params.get('utm_source') || params.get('ref') || '';
+    var send = function (event) {
+      try {
+        fetch(URL_, {
+          method: 'POST', mode: 'no-cors', keepalive: true,
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify({ path: location.pathname, ref: event === 'view' ? (document.referrer || '') : '', src: src, event: event })
+        }).catch(function () {});
+      } catch (e) {}
+    };
+    send('view');
+    document.addEventListener('click', function (e) {
+      try {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (a && a.hostname === 'app.smartpalate.co') send('enter');
+      } catch (err) {}
+    }, true);
+  } catch (e) {}
+})();
