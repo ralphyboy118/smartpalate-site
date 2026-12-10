@@ -128,12 +128,15 @@ document.documentElement.classList.add('js');
     var URL_ = 'https://api.smartpalate.co/api/v1/site/visit';
     var params = new URLSearchParams(location.search);
     var src = params.get('utm_source') || params.get('ref') || '';
+    // Only the referring site's name leaves the browser, never the full address.
+    var refHost = '';
+    try { refHost = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
     var send = function (event) {
       try {
         fetch(URL_, {
           method: 'POST', mode: 'no-cors', keepalive: true,
           headers: { 'Content-Type': 'text/plain' },
-          body: JSON.stringify({ path: location.pathname, ref: event === 'view' ? (document.referrer || '') : '', src: src, event: event })
+          body: JSON.stringify({ path: location.pathname, ref: event === 'view' ? refHost : '', src: src, event: event })
         }).catch(function () {});
       } catch (e) {}
     };
