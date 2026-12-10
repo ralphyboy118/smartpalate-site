@@ -38,9 +38,11 @@ document.documentElement.classList.add('js');
         }
         x.fillStyle = 'rgba(246,169,50,.7)'; x.beginPath(); x.arc(p.x, p.y, 1.6, 0, 6.283); x.fill();
       }
-      requestAnimationFrame(draw);
+      // Moving content stops by itself after 5 seconds (WCAG 2.2.2); the picture stays.
+      if (Date.now() - t0 < 5000) requestAnimationFrame(draw);
     };
-    size(); window.addEventListener('resize', size); draw();
+    var t0 = Date.now();
+    size(); window.addEventListener('resize', function () { size(); t0 = Date.now() - 4000; draw(); }); draw();
   }
 
   // sample conversation: plays once when it comes into view
