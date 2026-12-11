@@ -303,7 +303,6 @@ footer.site a:hover { color: var(--gold); }
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%), linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
   -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent 0%, #000 45%), linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%); mask-composite: intersect; }
 .hero:has(.scene) .wrap { padding-bottom: 230px; }
-.scene-town-square { background-image: url(scenes/town-square.webp); }
 .scene-dock-to-town { background-image: url(scenes/dock-to-town.webp); }
 .scene-cold-storage-rail { background-image: url(scenes/cold-storage-rail.webp); }
 @media (max-width: 860px) {
