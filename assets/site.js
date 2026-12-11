@@ -38,9 +38,11 @@ document.documentElement.classList.add('js');
         }
         x.fillStyle = 'rgba(246,169,50,.7)'; x.beginPath(); x.arc(p.x, p.y, 1.6, 0, 6.283); x.fill();
       }
-      requestAnimationFrame(draw);
+      // Moving content stops by itself after 5 seconds (WCAG 2.2.2); the picture stays.
+      if (Date.now() - t0 < 5000) requestAnimationFrame(draw);
     };
-    size(); window.addEventListener('resize', size); draw();
+    var t0 = Date.now();
+    size(); window.addEventListener('resize', function () { size(); t0 = Date.now() - 4000; draw(); }); draw();
   }
 
   // sample conversation: plays once when it comes into view
@@ -116,4 +118,34 @@ document.documentElement.classList.add('js');
   });
 
   var y = document.getElementById('yr'); if (y) y.textContent = new Date().getFullYear();
+})();
+
+// Cookie-free visitor count (Mr. Parker, Dec 10, 2026: "we need to track visitors").
+// No cookies, no IP stored; skipped when the browser asks not to be tracked. Never breaks the page.
+(function () {
+  try {
+    if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+    var URL_ = 'https://api.smartpalate.co/api/v1/site/visit';
+    var params = new URLSearchParams(location.search);
+    var src = params.get('utm_source') || params.get('ref') || '';
+    // Only the referring site's name leaves the browser, never the full address.
+    var refHost = '';
+    try { refHost = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+    var send = function (event) {
+      try {
+        fetch(URL_, {
+          method: 'POST', mode: 'no-cors', keepalive: true,
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify({ path: location.pathname, ref: event === 'view' ? refHost : '', src: src, event: event })
+        }).catch(function () {});
+      } catch (e) {}
+    };
+    send('view');
+    document.addEventListener('click', function (e) {
+      try {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (a && a.hostname === 'app.smartpalate.co') send('enter');
+      } catch (err) {}
+    }, true);
+  } catch (e) {}
 })();
