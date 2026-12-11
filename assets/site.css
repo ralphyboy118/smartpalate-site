@@ -394,3 +394,10 @@ section.dark > .scene:not(.scene-market-lane) { left: 0; right: 0; bottom: 0; he
 /* SP-WEB-22-01: a small Pause/Play for the rotating examples (they still rotate on their own). */
 .convo-pause { background: none; border: 1px solid rgba(246,169,50,.35); color: var(--gold); border-radius: 999px; padding: 4px 12px; font: inherit; font-weight: 600; cursor: pointer; }
 .convo-pause:hover, .convo-pause:focus-visible { background: rgba(246,169,50,.12); outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Dec 11: black-line (navy ink) etchings in light sections, under the heading. Decorative. */
+.ink-scene { margin-top: 28px; width: 100%; max-width: 480px; background: no-repeat left center / contain; opacity: .6; pointer-events: none; }
+.ink-official-record { background-image: url(scenes/ink-official-record.webp); aspect-ratio: 1183 / 735; }
+.ink-one-contact { background-image: url(scenes/ink-one-contact.webp); aspect-ratio: 1216 / 690; }
+.ink-for-guests { background-image: url(scenes/ink-for-guests.webp); aspect-ratio: 1089 / 778; }
+@media (max-width: 860px) { .ink-scene { max-width: 320px; margin: 20px auto 0; opacity: .5; } }
