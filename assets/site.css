@@ -366,7 +366,6 @@ section.dark:has(.scene-market-lane) > .wrap { position: relative; z-index: 1; }
 .closing:has(.scene-harvest-table) { padding-bottom: 320px; }
 @media (max-width: 860px) { .closing .scene-harvest-table { height: 210px; } .closing:has(.scene-harvest-table) { padding-bottom: 170px; } }
 /* Dec 11: "examples should rotate on their own and guest shouldn't be expected to tap next example". */
-.convo-next { display: none; }
 
 /* Dec 11: "fill them" + "make sure all pages have imagery". Goods, equipment, places; no people, no churches. */
 .scene-workshop { background-image: url(scenes/workshop.webp); }
@@ -379,14 +378,19 @@ section.dark:has(.scene-market-lane) > .wrap { position: relative; z-index: 1; }
 .scene-country-road { background-image: url(scenes/country-road.webp); }
 .scene-store-porch { background-image: url(scenes/store-porch.webp); }
 /* Wide scenes along the bottom of dark sections, under the text */
-section.dark:has(> .scene) { position: relative; overflow: hidden; padding-bottom: 260px; }
+section.dark:has(> .scene) { position: relative; overflow: hidden; }
+section.dark:has(> .scene:not(.scene-market-lane)) { padding-bottom: 260px; }
 section.dark > .wrap { position: relative; z-index: 1; }
 section.dark > .scene:not(.scene-market-lane) { left: 0; right: 0; bottom: 0; height: 340px; background-size: cover; background-position: center bottom; opacity: .3;
   -webkit-mask: linear-gradient(180deg, transparent 0%, #000 35%); mask: linear-gradient(180deg, transparent 0%, #000 35%); }
 .closing .scene-store-porch { height: 400px; background-size: auto 100%; background-position: center bottom; opacity: .3; }
 .closing:has(.scene-store-porch) { padding-bottom: 320px; }
 @media (max-width: 860px) {
-  section.dark:has(> .scene) { padding-bottom: 150px; }
+  section.dark:has(> .scene:not(.scene-market-lane)) { padding-bottom: 150px; }
   section.dark > .scene:not(.scene-market-lane) { height: 190px; }
   .closing .scene-store-porch { height: 220px; } .closing:has(.scene-store-porch) { padding-bottom: 180px; }
 }
+
+/* SP-WEB-22-01: a small Pause/Play for the rotating examples (they still rotate on their own). */
+.convo-pause { background: none; border: 1px solid rgba(246,169,50,.35); color: var(--gold); border-radius: 999px; padding: 4px 12px; font: inherit; font-weight: 600; cursor: pointer; }
+.convo-pause:hover, .convo-pause:focus-visible { background: rgba(246,169,50,.12); outline: 2px solid var(--gold); outline-offset: 2px; }

@@ -23,7 +23,7 @@ document.documentElement.classList.add('js');
   // on its own rhythm. Reduced motion gets the same stars, still. Pauses when the sky is off-screen.
   var c = document.getElementById('net');
   if (c) {
-    var x = c.getContext('2d'), stars = [], W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), on = true, raf = 0;
+    var x = c.getContext('2d'), stars = [], W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), on = true, raf = 0, t0 = performance.now();
     var size = function () {
       W = c.offsetWidth; H = c.offsetHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
       var n = Math.round(W * H / 6500); stars = [];
@@ -34,10 +34,12 @@ document.documentElement.classList.add('js');
           speed: .0006 + Math.random() * .0016, phase: Math.random() * 6.283, big: big });
       }
     };
+    // Twinkles for 5 seconds, then rests (WCAG 2.2.2); again each time the stars come back into view.
     var draw = function (t) {
+      var e = t - t0, k = reduce ? 0 : Math.max(0, Math.min(1, (5000 - e) / 1000));
       x.clearRect(0, 0, W, H);
       for (var i = 0; i < stars.length; i++) {
-        var s = stars[i], a = reduce ? s.base + s.amp / 2 : s.base + s.amp * (.5 + .5 * Math.sin(t * s.speed + s.phase));
+        var s = stars[i], a = s.base + s.amp * (.5 + .5 * k * Math.sin(t * s.speed + s.phase));
         var col = s.gold ? '246,169,50,' : '255,248,232,';
         if (s.big) {
           var g = x.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 5);
@@ -46,12 +48,12 @@ document.documentElement.classList.add('js');
         }
         x.fillStyle = 'rgba(' + col + a + ')'; x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.283); x.fill();
       }
-      if (!reduce && on) raf = requestAnimationFrame(draw);
+      if (!reduce && on && k > 0) raf = requestAnimationFrame(draw);
     };
     size(); draw(performance.now());
-    window.addEventListener('resize', function () { size(); if (reduce) draw(0); });
+    window.addEventListener('resize', function () { size(); draw(performance.now()); });
     if ('IntersectionObserver' in window && !reduce) new IntersectionObserver(function (es) {
-      on = es[0].isIntersecting; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(draw);
+      on = es[0].isIntersecting; cancelAnimationFrame(raf); if (on) { t0 = performance.now(); raf = requestAnimationFrame(draw); }
     }).observe(c);
   }
 
@@ -67,39 +69,39 @@ document.documentElement.classList.add('js');
         [G, 'I raise hogs near Opelousas. Can I sell whole hogs to families in Houston?'],
         [M, 'Gotcha. Live, or cut and wrapped?'],
         [G, 'Cut and wrapped.'],
-        [X, '<b>The path</b> &middot; Pork sold across state lines must be processed at a USDA-inspected plant. A state-inspected or custom-exempt plant can\'t ship to Texas.<br><span class="ok">&#10003; USDA-inspected plant, 40 miles, on the federal list</span>'],
-        [M, 'I can ask that plant about a processing date and line up Houston buyers for when it\'s ready. Want me to start?']
+        [X, '<b>The path</b> &middot; Pork you plan to sell across state lines needs a federally inspected plant, or another plant authorized for interstate shipment. Custom-exempt processing isn\'t for sale.<br><span class="ok">&#10003; Example: USDA-inspected plant, 40 miles, on the federal list</span>'],
+        [M, 'I\'ll look for plants that fit and tell you what each one needs from you. You and the plant set the dates.']
       ] },
       { label: 'A restaurant\'s weekly order', msgs: [
         [G, 'Restaurant in Baton Rouge. I need 40 lb of Gulf shrimp every Thursday, 16/20, heads off.'],
         [M, 'Gotcha. Fresh or frozen, and brought to your back door?'],
         [G, 'Fresh, delivered.'],
-        [X, '<b>Example match</b> &middot; Gulf dock, 52 miles<br><span class="ok">&#10003; Seafood dealer license active</span> &middot; <span class="ok">&#10003; Delivers Thursdays in its own truck</span>'],
-        [M, 'I\'ll ask them to confirm a price per pound for a standing order. Nothing is final until you say so.']
+        [X, '<b>Possible source</b> &middot; Gulf dock, 52 miles<br><span class="ok">&#10003; Seafood dealer license on the state record</span><br>Weekly delivery to be confirmed by the seller.'],
+        [M, 'I\'ll ask whether they can do a weekly order, and at what price per pound. Nothing is set until you both agree.']
       ] },
       { label: 'A reunion for 120', msgs: [
         [G, 'Family reunion, 120 people, June 14 in Lake Charles. Brisket, crawfish, and something vegetarian.'],
-        [M, 'Gotcha. Crawfish season is usually winding down by mid-June, so I\'ll check who still has them and hold a backup. Cooked and ready, or live for your own boil?'],
+        [M, 'Gotcha. Crawfish season is usually winding down by mid-June, so I\'ll check who still has them. Cooked and ready, or live for your own boil?'],
         [G, 'Cooked. We\'ll pick up.'],
-        [X, '<b>Example plan</b> &middot; 3 sellers, one pickup route<br><span class="ok">&#10003; Caterer: food service permit active</span> (brisket, vegetable jambalaya)<br><span class="ok">&#10003; Crawfish: seafood dealer license active</span> &middot; backup: boiled shrimp'],
-        [M, 'I\'ll get each price and pickup time confirmed, then bring you one plan.']
+        [X, '<b>Possible sources</b> &middot; 3 sellers<br><span class="ok">&#10003; Caterer: food service permit on record</span> (brisket, vegetable jambalaya)<br><span class="ok">&#10003; Crawfish: seafood dealer license on record</span> &middot; if crawfish are done: boiled shrimp'],
+        [M, 'I\'ll ask each one for a price and a pickup time, and bring you what they say.']
       ] },
       { label: 'A school cafeteria', msgs: [
         [G, 'School cafeteria in Lafayette Parish. Local sweet potatoes for 600 lunches in March?'],
-        [M, 'Gotcha. School meals follow their own buying rules, so I\'ll only bring sellers who can work through your district\'s purchasing office. Whole, or cut and ready to cook?'],
+        [M, 'Gotcha. School meals follow your district\'s own buying rules, and your purchasing office decides who qualifies. Whole, or cut and ready to cook?'],
         [G, 'Whole.'],
-        [X, '<b>Example match</b> &middot; 2 farms within 60 miles<br><span class="ok">&#10003; Registered with the state</span> &middot; <span class="ok">&#10003; Can deliver to the district warehouse</span>'],
-        [M, 'I\'ll send your purchasing office what each farm can supply. The district makes the buy.']
+        [X, '<b>Possible sources</b> &middot; 2 farms within 60 miles<br><span class="ok">&#10003; Registered with the state</span><br>Pending your district\'s purchasing review.'],
+        [M, 'I\'ll share what each farm says it can supply with your purchasing office. The district decides and makes the buy.']
       ] }
     ];
     var first = [].map.call(cv.querySelectorAll('.msg'), function (m) {
       return [m.classList.contains('guest') ? G : m.classList.contains('match') ? X : M, m.innerHTML, m.className];
     });
     SETS[0].msgs = first;
-    var typing = cv.querySelector('.typing'), cur = 0, timer = null, run = 0;
+    var typing = cv.querySelector('.typing'), cur = 0, timer = null, run = 0, paused = false;
     var bar = document.createElement('div');
     bar.className = 'convo-nav';
-    bar.innerHTML = '<span class="convo-label"></span><button type="button" class="convo-next">Next example &rarr;</button>';
+    bar.innerHTML = '<span class="convo-label" aria-live="off"></span><button type="button" class="convo-pause" aria-pressed="false">Pause</button>';
     cv.querySelector('.bar').after(bar);
     var label = bar.querySelector('.convo-label');
     var render = function (k) {
@@ -116,19 +118,33 @@ document.documentElement.classList.add('js');
     var show = function (k, animate) {
       clearTimeout(timer); run++;
       var mine = run, els = render(k);
-      if (!animate) { els.forEach(function (m) { m.classList.add('show'); }); if (typing) typing.textContent = ''; return; }
+      if (!animate) { els.forEach(function (m) { m.classList.add('show'); }); if (typing) typing.textContent = ''; if (!paused) timer = setTimeout(function () { cur = (cur + 1) % SETS.length; show(cur, false); }, 14000); return; }
       var i = 0;
       var next = function () {
         if (mine !== run) return;
-        if (i >= els.length) { if (typing) typing.textContent = ''; timer = setTimeout(function () { cur = (cur + 1) % SETS.length; show(cur, true); }, 6000); return; }
+        if (i >= els.length) { if (typing) typing.textContent = ''; if (paused) return; timer = setTimeout(function () { cur = (cur + 1) % SETS.length; show(cur, true); }, 6000); return; }
         var m = els[i++];
         if (typing) typing.textContent = m.classList.contains('guest') ? '' : "Maître d' is checking…";
-        timer = setTimeout(function () { if (mine !== run) return; m.classList.add('show'); if (typing) typing.textContent = ''; timer = setTimeout(next, 700); }, m.classList.contains('guest') ? 500 : 1300);
+        timer = setTimeout(function () { if (mine !== run || paused) return; m.classList.add('show'); if (typing) typing.textContent = ''; timer = setTimeout(next, 700); }, m.classList.contains('guest') ? 500 : 1300);
       };
       next();
     };
+    // SP-WEB-22-07: the box keeps the height of its tallest example, so the page never jumps.
+    var fit = function () {
+      cv.style.minHeight = ''; var tallest = 0;
+      SETS.forEach(function (st, k) { render(k).forEach(function (m) { m.classList.add('show'); }); tallest = Math.max(tallest, cv.offsetHeight); });
+      cv.style.minHeight = tallest + 'px';
+    };
+    fit();
+    var fw = window.innerWidth;
+    window.addEventListener('resize', function () { if (window.innerWidth !== fw) { fw = window.innerWidth; fit(); show(cur, false); if (animate && !paused) { clearTimeout(timer); timer = setTimeout(function () { cur = (cur + 1) % SETS.length; show(cur, true); }, 6000); } } });
     var animate = !reduce && ('IntersectionObserver' in window);
-    bar.querySelector('.convo-next').addEventListener('click', function () { cur = (cur + 1) % SETS.length; show(cur, animate); });
+    var pb = bar.querySelector('.convo-pause');
+    pb.addEventListener('click', function () {
+      paused = !paused; pb.textContent = paused ? 'Play' : 'Pause'; pb.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      if (paused) { clearTimeout(timer); run++; cv.querySelectorAll('.msg').forEach(function (m) { m.classList.add('show'); }); if (typing) typing.textContent = ''; }
+      else { cur = (cur + 1) % SETS.length; show(cur, animate); }
+    });
     if (!animate) show(0, false);
     else {
       render(0);
