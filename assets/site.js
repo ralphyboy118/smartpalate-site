@@ -51,7 +51,7 @@ document.documentElement.classList.add('js');
       if (!reduce && on && k > 0) raf = requestAnimationFrame(draw);
     };
     size(); draw(performance.now());
-    window.addEventListener('resize', function () { size(); draw(performance.now()); });
+    window.addEventListener('resize', function () { cancelAnimationFrame(raf); size(); draw(performance.now()); });
     if ('IntersectionObserver' in window && !reduce) new IntersectionObserver(function (es) {
       on = es[0].isIntersecting; cancelAnimationFrame(raf); if (on) { t0 = performance.now(); raf = requestAnimationFrame(draw); }
     }).observe(c);
@@ -148,7 +148,7 @@ document.documentElement.classList.add('js');
     if (!animate) show(0, false);
     else {
       render(0);
-      var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); show(0, true); } }, { threshold: .4 });
+      var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); show(cur, !paused); } }, { threshold: .4 });
       o.observe(cv);
     }
   }
