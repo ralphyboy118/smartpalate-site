@@ -18,55 +18,125 @@ document.documentElement.classList.add('js');
     rv.forEach(function (el) { io.observe(el); });
   } else rv.forEach(function (el) { el.classList.add('in'); });
 
-  // hero network: gold points linking up, the idea of connection
+  // hero night sky (Mr. Parker, Dec 11: Maître d' "is suspended in the background space with the
+  // stars pulsating"): still stars, no connecting lines, each one slowly brightening and dimming
+  // on its own rhythm. Reduced motion gets the same stars, still. Pauses when the sky is off-screen.
   var c = document.getElementById('net');
-  if (c && !reduce) {
-    var x = c.getContext('2d'), pts = [], W, H, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (c) {
+    var x = c.getContext('2d'), stars = [], W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), on = true, raf = 0;
     var size = function () {
       W = c.offsetWidth; H = c.offsetHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.round(W * H / 16000); pts = [];
-      for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25 });
-    };
-    var draw = function () {
-      x.clearRect(0, 0, W, H);
-      for (var i = 0; i < pts.length; i++) {
-        var p = pts[i]; p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
-        for (var j = i + 1; j < pts.length; j++) {
-          var q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y);
-          if (d < 130) { x.strokeStyle = 'rgba(246,169,50,' + (0.22 * (1 - d / 130)) + ')'; x.lineWidth = 1; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke(); }
-        }
-        x.fillStyle = 'rgba(246,169,50,.7)'; x.beginPath(); x.arc(p.x, p.y, 1.6, 0, 6.283); x.fill();
+      var n = Math.round(W * H / 6500); stars = [];
+      for (var i = 0; i < n; i++) {
+        var big = Math.random() < .08;
+        stars.push({ x: Math.random() * W, y: Math.random() * H, r: big ? 1.3 + Math.random() * .9 : .4 + Math.random() * .8,
+          gold: Math.random() < .18, base: .25 + Math.random() * .45, amp: .2 + Math.random() * .35,
+          speed: .0006 + Math.random() * .0016, phase: Math.random() * 6.283, big: big });
       }
-      // Moving content stops by itself after 5 seconds (WCAG 2.2.2); the picture stays.
-      if (Date.now() - t0 < 5000) requestAnimationFrame(draw);
     };
-    var t0 = Date.now();
-    size(); window.addEventListener('resize', function () { size(); t0 = Date.now() - 4000; draw(); }); draw();
+    var draw = function (t) {
+      x.clearRect(0, 0, W, H);
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i], a = reduce ? s.base + s.amp / 2 : s.base + s.amp * (.5 + .5 * Math.sin(t * s.speed + s.phase));
+        var col = s.gold ? '246,169,50,' : '255,248,232,';
+        if (s.big) {
+          var g = x.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 5);
+          g.addColorStop(0, 'rgba(' + col + (a * .5) + ')'); g.addColorStop(1, 'rgba(' + col + '0)');
+          x.fillStyle = g; x.beginPath(); x.arc(s.x, s.y, s.r * 5, 0, 6.283); x.fill();
+        }
+        x.fillStyle = 'rgba(' + col + a + ')'; x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.283); x.fill();
+      }
+      if (!reduce && on) raf = requestAnimationFrame(draw);
+    };
+    size(); draw(performance.now());
+    window.addEventListener('resize', function () { size(); if (reduce) draw(0); });
+    if ('IntersectionObserver' in window && !reduce) new IntersectionObserver(function (es) {
+      on = es[0].isIntersecting; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(draw);
+    }).observe(c);
   }
 
-  // sample conversation: plays once when it comes into view
+  // Sample conversations (Mr. Parker, Dec 11, 2026: "should run different examples and not
+  // just the one to show how we solve complexity"). The first is in the page for no-script
+  // readers; the rest rotate. Illustrative only: names and results are examples.
   var cv = document.querySelector('.convo');
   if (cv) {
-    var msgs = cv.querySelectorAll('.msg'), typing = cv.querySelector('.typing');
-    var play = function () {
+    var G = 'guest', M = 'md', X = 'match';
+    var SETS = [
+      { label: 'Dinner tonight', msgs: null },
+      { label: 'A farmer selling across state lines', msgs: [
+        [G, 'I raise hogs near Opelousas. Can I sell whole hogs to families in Houston?'],
+        [M, 'Gotcha. Live, or cut and wrapped?'],
+        [G, 'Cut and wrapped.'],
+        [X, '<b>The path</b> &middot; Pork sold across state lines must be processed at a USDA-inspected plant. A state-inspected or custom-exempt plant can\'t ship to Texas.<br><span class="ok">&#10003; USDA-inspected plant, 40 miles, on the federal list</span>'],
+        [M, 'I can ask that plant about a processing date and line up Houston buyers for when it\'s ready. Want me to start?']
+      ] },
+      { label: 'A restaurant\'s weekly order', msgs: [
+        [G, 'Restaurant in Baton Rouge. I need 40 lb of Gulf shrimp every Thursday, 16/20, heads off.'],
+        [M, 'Gotcha. Fresh or frozen, and brought to your back door?'],
+        [G, 'Fresh, delivered.'],
+        [X, '<b>Example match</b> &middot; Gulf dock, 52 miles<br><span class="ok">&#10003; Seafood dealer license active</span> &middot; <span class="ok">&#10003; Delivers Thursdays in its own truck</span>'],
+        [M, 'I\'ll ask them to confirm a price per pound for a standing order. Nothing is final until you say so.']
+      ] },
+      { label: 'A reunion for 120', msgs: [
+        [G, 'Family reunion, 120 people, June 14 in Lake Charles. Brisket, crawfish, and something vegetarian.'],
+        [M, 'Gotcha. Crawfish season is usually winding down by mid-June, so I\'ll check who still has them and hold a backup. Cooked and ready, or live for your own boil?'],
+        [G, 'Cooked. We\'ll pick up.'],
+        [X, '<b>Example plan</b> &middot; 3 sellers, one pickup route<br><span class="ok">&#10003; Caterer: food service permit active</span> (brisket, vegetable jambalaya)<br><span class="ok">&#10003; Crawfish: seafood dealer license active</span> &middot; backup: boiled shrimp'],
+        [M, 'I\'ll get each price and pickup time confirmed, then bring you one plan.']
+      ] },
+      { label: 'A school cafeteria', msgs: [
+        [G, 'School cafeteria in Lafayette Parish. Local sweet potatoes for 600 lunches in March?'],
+        [M, 'Gotcha. School meals follow their own buying rules, so I\'ll only bring sellers who can work through your district\'s purchasing office. Whole, or cut and ready to cook?'],
+        [G, 'Whole.'],
+        [X, '<b>Example match</b> &middot; 2 farms within 60 miles<br><span class="ok">&#10003; Registered with the state</span> &middot; <span class="ok">&#10003; Can deliver to the district warehouse</span>'],
+        [M, 'I\'ll send your purchasing office what each farm can supply. The district makes the buy.']
+      ] }
+    ];
+    var first = [].map.call(cv.querySelectorAll('.msg'), function (m) {
+      return [m.classList.contains('guest') ? G : m.classList.contains('match') ? X : M, m.innerHTML, m.className];
+    });
+    SETS[0].msgs = first;
+    var typing = cv.querySelector('.typing'), cur = 0, timer = null, run = 0;
+    var bar = document.createElement('div');
+    bar.className = 'convo-nav';
+    bar.innerHTML = '<span class="convo-label"></span><button type="button" class="convo-next">Next example &rarr;</button>';
+    cv.querySelector('.bar').after(bar);
+    var label = bar.querySelector('.convo-label');
+    var render = function (k) {
+      [].forEach.call(cv.querySelectorAll('.msg'), function (m) { m.remove(); });
+      label.textContent = 'Example ' + (k + 1) + ' of ' + SETS.length + ' \u00b7 ' + SETS[k].label;
+      return SETS[k].msgs.map(function (x) {
+        var d = document.createElement('div');
+        d.className = x[2] || ('msg ' + x[0]);
+        d.innerHTML = x[1];
+        cv.insertBefore(d, typing);
+        return d;
+      });
+    };
+    var show = function (k, animate) {
+      clearTimeout(timer); run++;
+      var mine = run, els = render(k);
+      if (!animate) { els.forEach(function (m) { m.classList.add('show'); }); if (typing) typing.textContent = ''; return; }
       var i = 0;
       var next = function () {
-        if (i >= msgs.length) { if (typing) typing.textContent = ''; return; }
-        var m = msgs[i++];
+        if (mine !== run) return;
+        if (i >= els.length) { if (typing) typing.textContent = ''; timer = setTimeout(function () { cur = (cur + 1) % SETS.length; show(cur, true); }, 6000); return; }
+        var m = els[i++];
         if (typing) typing.textContent = m.classList.contains('guest') ? '' : "Maître d' is checking…";
-        setTimeout(function () { m.classList.add('show'); if (typing) typing.textContent = ''; setTimeout(next, 700); }, m.classList.contains('guest') ? 500 : 1300);
+        timer = setTimeout(function () { if (mine !== run) return; m.classList.add('show'); if (typing) typing.textContent = ''; timer = setTimeout(next, 700); }, m.classList.contains('guest') ? 500 : 1300);
       };
       next();
     };
-    if (reduce || !('IntersectionObserver' in window)) msgs.forEach(function (m) { m.classList.add('show'); });
+    var animate = !reduce && ('IntersectionObserver' in window);
+    bar.querySelector('.convo-next').addEventListener('click', function () { cur = (cur + 1) % SETS.length; show(cur, animate); });
+    if (!animate) show(0, false);
     else {
-      var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); play(); } }, { threshold: .4 });
+      render(0);
+      var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); show(0, true); } }, { threshold: .4 });
       o.observe(cv);
     }
   }
 
-  // tabs
   document.querySelectorAll('[role="tablist"]').forEach(function (tl) {
     var tabs = tl.querySelectorAll('[role="tab"]');
     var pick = function (t) {
