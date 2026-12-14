@@ -213,6 +213,13 @@ document.documentElement.classList.add('js');
     if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
     var URL_ = 'https://api.smartpalate.co/api/v1/site/visit';
     var params = new URLSearchParams(location.search);
+    // The owners' own devices are not counted (Mr. Parker, Dec 14, 2026: "does visitors count
+    // me"). Open smartpalate.co/?notme=1 once on a device; ?notme=0 counts it again.
+    try {
+      if (params.get('notme') === '1') localStorage.setItem('sp_not_counted', '1');
+      if (params.get('notme') === '0') localStorage.removeItem('sp_not_counted');
+      if (localStorage.getItem('sp_not_counted') === '1') return;
+    } catch (e) {}
     var src = params.get('utm_source') || params.get('ref') || '';
     // Only the referring site's name leaves the browser, never the full address.
     var refHost = '';
