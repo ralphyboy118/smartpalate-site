@@ -102,7 +102,7 @@ document.documentElement.classList.add('js');
     var bar = document.createElement('div');
     bar.className = 'convo-nav';
     bar.innerHTML = '<span class="convo-label" aria-live="off"></span><button type="button" class="convo-pause" aria-pressed="false">Pause</button>';
-    cv.querySelector('.bar').after(bar);
+    (cv.querySelector('.app-door') || cv.querySelector('.bar')).after(bar);
     var label = bar.querySelector('.convo-label');
     var render = function (k) {
       [].forEach.call(cv.querySelectorAll('.msg'), function (m) { m.remove(); });

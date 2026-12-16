@@ -401,3 +401,12 @@ section.dark > .scene:not(.scene-market-lane) { left: 0; right: 0; bottom: 0; he
 .ink-one-contact { background-image: url(scenes/ink-one-contact.webp); aspect-ratio: 1216 / 690; }
 .ink-for-guests { background-image: url(scenes/ink-for-guests.webp); aspect-ratio: 1089 / 778; }
 @media (max-width: 860px) { .ink-scene { max-width: 320px; margin: 20px auto 0; opacity: .5; } }
+
+/* The example looks like the real app: a phone screen, Maître d' floating at the door (Dec 16, 2026) */
+.convo.app { max-width: 400px; margin: 0 auto; border-radius: 34px; border: 8px solid #050a1f; outline: 1px solid rgba(246,169,50,.3); padding: 16px 18px 20px; background: linear-gradient(180deg, #102a7a 0%, #0c1747 34%); }
+.convo.app .bar { justify-content: center; border-bottom: 0; padding-bottom: 0; }
+.convo.app .app-url { font-size: 11px; letter-spacing: .04em; color: #c9d2ea; background: rgba(255,255,255,.08); border-radius: 999px; padding: 3px 12px; }
+.app-door { text-align: center; padding: 4px 0 12px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.app-md { width: 62%; height: auto; display: block; margin: 0 auto; animation: float 6s ease-in-out infinite; filter: drop-shadow(0 14px 18px rgba(0,0,0,.4)); }
+.app-ask { width: 86%; height: auto; display: block; margin: 4px auto 0; }
+@media (prefers-reduced-motion: reduce) { .app-md { animation: none; } }
