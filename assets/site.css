@@ -411,3 +411,8 @@ section.dark > .scene:not(.scene-market-lane) { left: 0; right: 0; bottom: 0; he
 .app-ask { width: 86%; height: auto; display: block; margin: 4px auto 0; }
 .convo.is-paused .app-md { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .app-md { animation: none; } }
+
+/* Who we serve: the whole food industry (Dec 17, 2026) */
+.serve-more { margin: 26px 0 0; text-align: center; color: var(--ink); font-weight: 600; }
+.serve-more a { color: var(--gold-deep); }
+@media (min-width: 1000px) { section[aria-labelledby="serve-title"] .cards { grid-template-columns: repeat(4, 1fr); } }
