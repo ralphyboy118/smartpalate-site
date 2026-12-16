@@ -101,7 +101,7 @@ document.documentElement.classList.add('js');
     var typing = cv.querySelector('.typing'), cur = 0, timer = null, run = 0, paused = false;
     var bar = document.createElement('div');
     bar.className = 'convo-nav';
-    bar.innerHTML = '<span class="convo-label" aria-live="off"></span><button type="button" class="convo-pause" aria-pressed="false" aria-label="Pause the examples and the motion">Pause</button>';
+    bar.innerHTML = '<span class="convo-label" aria-live="off"></span><button type="button" class="convo-pause" aria-pressed="false">Pause</button>';
     (cv.querySelector('.app-door') || cv.querySelector('.bar')).after(bar);
     var label = bar.querySelector('.convo-label');
     var render = function (k) {
