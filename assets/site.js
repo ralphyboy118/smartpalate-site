@@ -102,7 +102,7 @@ document.documentElement.classList.add('js');
     var bar = document.createElement('div');
     bar.className = 'convo-nav';
     bar.innerHTML = '<span class="convo-label" aria-live="off"></span><button type="button" class="convo-pause" aria-pressed="false">Pause</button>';
-    cv.querySelector('.bar').after(bar);
+    (cv.querySelector('.app-door') || cv.querySelector('.bar')).after(bar);
     var label = bar.querySelector('.convo-label');
     var render = function (k) {
       [].forEach.call(cv.querySelectorAll('.msg'), function (m) { m.remove(); });
@@ -142,6 +142,7 @@ document.documentElement.classList.add('js');
     var pb = bar.querySelector('.convo-pause');
     pb.addEventListener('click', function () {
       paused = !paused; pb.textContent = paused ? 'Play' : 'Pause'; pb.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      cv.classList.toggle('is-paused', paused); // Pause also stops Maître d' floating
       if (paused) { clearTimeout(timer); run++; cv.querySelectorAll('.msg').forEach(function (m) { m.classList.add('show'); }); if (typing) typing.textContent = ''; }
       else { cur = (cur + 1) % SETS.length; show(cur, animate); }
     });
