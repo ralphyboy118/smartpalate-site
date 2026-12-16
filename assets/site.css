@@ -409,4 +409,5 @@ section.dark > .scene:not(.scene-market-lane) { left: 0; right: 0; bottom: 0; he
 .app-door { text-align: center; padding: 4px 0 12px; border-bottom: 1px solid rgba(255,255,255,.08); }
 .app-md { width: 62%; height: auto; display: block; margin: 0 auto; animation: float 6s ease-in-out infinite; filter: drop-shadow(0 14px 18px rgba(0,0,0,.4)); }
 .app-ask { width: 86%; height: auto; display: block; margin: 4px auto 0; }
+.convo.is-paused .app-md { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .app-md { animation: none; } }
