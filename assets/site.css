@@ -174,7 +174,7 @@ a.card:hover, .card:hover { border-color: var(--gold); transform: translateY(-2p
 /* conversation demo */
 .convo { background: #0c1747; border: 1px solid rgba(246,169,50,.25); border-radius: 18px; padding: 22px; min-height: 360px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 30px 70px rgba(0,0,0,.35); }
 .convo .bar { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.08); color: #c9d2ea; font-size: 13px; }
-.convo .bar img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; object-position: top; background: #030c2b; }
+.convo .bar img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; object-position: 50% 40%; background: #030c2b; }
 .msg { max-width: 82%; padding: 11px 15px; border-radius: 14px; font-size: 14.5px; line-height: 1.45; opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .4s; }
 .msg.show { opacity: 1; transform: none; }
 .msg.guest { align-self: flex-end; background: var(--gold); color: var(--navy); border-bottom-right-radius: 4px; }
