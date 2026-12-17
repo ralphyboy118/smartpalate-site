@@ -97,22 +97,22 @@ document.documentElement.classList.add('js');
         [G, 'Food pantry in Jackson, Mississippi. We could use about 500 lb of fresh produce a week for families.'],
         [M, 'Gotcha. Donated, bought, or either? And can you pick it up?'],
         [G, 'Either. We have a van.'],
-        [X, '<b>Possible sources</b> &middot; 2 farms with extra, 1 grocer<br><span class="ok">&#10003; Registered with the state</span><br>What each one can give or sell is up to them.'],
+        [X, '<b>Possible sources</b> &middot; 2 farms with extra, 1 grocer<br><span class="ok">&#10003; Farms registered with the state</span><br>Each giver confirms the food is fit to share; what they give or sell is up to them.'],
         [M, 'I\'ll ask who has extra this month and when your van can come by.']
       ] },
       { label: 'A pepper sauce maker', msgs: [
         [G, 'I make pepper sauce at home in Austin. Can I sell it in stores?'],
-        [M, 'Gotcha. Stores usually need it made in a permitted kitchen, with a label that meets the rules. Do you have a kitchen yet?'],
-        [G, 'No.'],
-        [X, '<b>The path</b> &middot; Home-kitchen rules may cover some direct sales, but sauces like this often need a permitted kitchen or a co-packer to sell in stores.<br><span class="ok">&#10003; Example: shared commercial kitchen, 12 miles, permit on record</span>'],
-        [M, 'I\'ll show you what your state asks for, and kitchens that could make it with you.']
+        [M, 'Gotcha. Is it kept in the fridge, fermented, or bottled to keep on the shelf?'],
+        [G, 'Bottled for the shelf.'],
+        [X, '<b>Possible paths</b> &middot; Texas cottage food rules may let some home-made foods reach stores through registered sellers. The recipe, how it\'s made, the label and registration all depend on the product.'],
+        [M, 'I\'ll check which rules fit your sauce, and whether you need a commercial kitchen at all.']
       ] },
       { label: 'A refrigerated carrier', msgs: [
         [G, 'I run two refrigerated trucks out of Memphis. Looking for loads.'],
         [M, 'Gotcha. Which routes, and do you haul frozen, chilled, or both?'],
         [G, 'Both, within 300 miles.'],
-        [X, '<b>Possible need</b> &middot; seafood seller, 180 miles<br><span class="ok">&#10003; Carrier authority on the federal record</span><br>Rates and dates are set between you and the seller.'],
-        [M, 'I\'ll let sellers who need transport on those routes know you can haul. You set your own rates.']
+        [X, '<b>Your record</b> &middot; carrier details on the federal record, checked with the date we read them. A record isn\'t proof that authority fits every load.'],
+        [M, 'I\'ll check your carrier records and which transport needs fit your routes. You and the shipper decide whether to work together.']
       ] }
     ];
     var first = [].map.call(cv.querySelectorAll('.msg'), function (m) {
