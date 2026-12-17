@@ -92,6 +92,27 @@ document.documentElement.classList.add('js');
         [G, 'Whole.'],
         [X, '<b>Possible sources</b> &middot; 2 farms within 60 miles<br><span class="ok">&#10003; Registered with the state</span><br>Pending your district\'s purchasing review.'],
         [M, 'I\'ll share what each farm says it can supply with your purchasing office. The district decides and makes the buy.']
+      ] },
+      { label: 'A food pantry', msgs: [
+        [G, 'Food pantry in Jackson, Mississippi. We could use about 500 lb of fresh produce a week for families.'],
+        [M, 'Gotcha. Donated, bought, or either? And can you pick it up?'],
+        [G, 'Either. We have a van.'],
+        [X, '<b>Possible sources</b> &middot; 2 farms with extra, 1 grocer<br><span class="ok">&#10003; Registered with the state</span><br>What each one can give or sell is up to them.'],
+        [M, 'I\'ll ask who has extra this month and when your van can come by.']
+      ] },
+      { label: 'A pepper sauce maker', msgs: [
+        [G, 'I make pepper sauce at home in Austin. Can I sell it in stores?'],
+        [M, 'Gotcha. Stores usually need it made in a permitted kitchen, with a label that meets the rules. Do you have a kitchen yet?'],
+        [G, 'No.'],
+        [X, '<b>The path</b> &middot; Home-kitchen rules may cover some direct sales, but sauces like this often need a permitted kitchen or a co-packer to sell in stores.<br><span class="ok">&#10003; Example: shared commercial kitchen, 12 miles, permit on record</span>'],
+        [M, 'I\'ll show you what your state asks for, and kitchens that could make it with you.']
+      ] },
+      { label: 'A refrigerated carrier', msgs: [
+        [G, 'I run two refrigerated trucks out of Memphis. Looking for loads.'],
+        [M, 'Gotcha. Which routes, and do you haul frozen, chilled, or both?'],
+        [G, 'Both, within 300 miles.'],
+        [X, '<b>Possible need</b> &middot; seafood seller, 180 miles<br><span class="ok">&#10003; Carrier authority on the federal record</span><br>Rates and dates are set between you and the seller.'],
+        [M, 'I\'ll let sellers who need transport on those routes know you can haul. You set your own rates.']
       ] }
     ];
     var first = [].map.call(cv.querySelectorAll('.msg'), function (m) {
