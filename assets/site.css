@@ -159,17 +159,7 @@ a.card:hover, .card:hover { border-color: var(--gold); transform: translateY(-2p
 .check span { color: #b9c4e2; font-size: 14px; }
 .light-checks .check span { color: var(--muted); }
 
-/* verification record (sample) */
-.record { background: var(--white); color: var(--ink); border-radius: 16px; box-shadow: 0 30px 70px rgba(0,0,0,.35); overflow: hidden; font-size: 14px; }
-.record header { background: var(--cream-2); border-bottom: 1px solid var(--line); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.record header b { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); }
 .stamp { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--green); border: 2px solid var(--green); border-radius: 6px; padding: 3px 8px; transform: rotate(-3deg); }
-.record table { width: 100%; border-collapse: collapse; }
-.record td { padding: 11px 20px; border-bottom: 1px solid #efe7d6; vertical-align: top; }
-.record td:first-child { color: var(--muted); width: 38%; font-size: 13px; }
-.record .ok { color: var(--green); font-weight: 700; }
-.record .hold { color: var(--gold-deep); font-weight: 700; }
-.record footer { padding: 12px 20px; font-size: 12px; color: var(--muted); background: #fbf7ef; }
 
 /* conversation demo */
 .convo { background: #0c1747; border: 1px solid rgba(246,169,50,.25); border-radius: 18px; padding: 22px; min-height: 360px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 30px 70px rgba(0,0,0,.35); }
