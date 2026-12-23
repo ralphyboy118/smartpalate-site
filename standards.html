@@ -135,7 +135,10 @@
       <form id="news" novalidate method="post" action="mailto:info@smartpalate.co?subject=Newsletter%20signup" enctype="text/plain">
         <label class="sr" for="news-email">Email address</label>
         <input id="news-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label class="sr" for="news-zip">ZIP code, optional</label>
+        <input id="news-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP (optional)" aria-describedby="news-why">
         <button class="btn btn-gold" type="submit">Sign up</button>
+        <p class="news-why" id="news-why">Your ZIP is for food news and recalls in your area.</p>
         <p class="news-note" id="news-note" role="status" aria-live="polite"></p>
       </form>
     </div>

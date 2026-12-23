@@ -213,10 +213,14 @@ document.documentElement.classList.add('js');
     var em = document.getElementById('news-email'), note = document.getElementById('news-note'), b = nf.querySelector('button');
     var val = (em.value || '').trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) { note.textContent = 'Please enter a full email address.'; em.focus(); return; }
+    var zf = document.getElementById('news-zip'), zip = ((zf && zf.value) || '').trim();
+    if (zip && !/^[0-9]{5}$/.test(zip)) { note.textContent = 'A ZIP has five numbers. You can also leave it blank.'; zf.focus(); return; }
+    var ask = { email: val, source: 'website' };
+    if (zip) ask.zip = zip;
     b.disabled = true; note.textContent = 'One moment…';
     fetch('https://api.smartpalate.co/api/v1/newsletter/subscribe', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: val, source: 'website' })
+      body: JSON.stringify(ask)
     }).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       nf.reset(); note.textContent = 'Check your email and tap the link to confirm.';
