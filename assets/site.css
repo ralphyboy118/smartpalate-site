@@ -116,7 +116,7 @@ section.tight { padding: 72px 0; }
 
 /* facts bar */
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow); }
-.facts > div { padding: 26px 24px; }
+.facts > div {min-width:0; padding: 26px 24px; }
 .facts > div + div { border-left: 1px solid var(--line); }
 .facts b { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 30px; color: var(--navy); line-height: 1.1; }
 .facts span { font-size: 13.5px; color: var(--muted); }
