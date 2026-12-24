@@ -258,6 +258,8 @@ footer.site { background: var(--navy-4); color: #9aa6c7; font-size: 14px; paddin
 #news { display: flex; flex-wrap: wrap; gap: 10px; }
 #news input { flex: 1 1 220px; min-width: 0; padding: 13px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); color: #fff; font: inherit; }
 #news input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+#news #news-zip { flex: 0 1 150px; }
+.news-why { flex-basis: 100%; color: #c3cce6; }
 .news-note { flex-basis: 100%; min-height: 1.4em; color: #c3cce6; }
 @media (max-width: 760px) { .news { grid-template-columns: 1fr; } }
 footer.site h4 { color: var(--white); font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 14px; font-family: Inter, sans-serif; }
