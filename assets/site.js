@@ -170,7 +170,7 @@ document.documentElement.classList.add('js');
     if (!animate) show(0, false);
     else {
       render(0);
-      var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); show(cur, !paused); } }, { threshold: .4 });
+      var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); show(cur, !paused); } }, { rootMargin: '-20% 0px' }); // starts once the box reaches the middle of any screen, short ones too
       o.observe(cv);
     }
   }
